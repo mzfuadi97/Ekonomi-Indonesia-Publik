@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diorama Ekonomi Kalimantan</title>
+<meta name="description" content="Peta isometrik 5 provinsi Kalimantan menurut PDRB dan diorama 17 lapangan usaha per provinsi, data eco_id.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect x=%222%22 y=%226%22 width=%2212%22 height=%228%22 rx=%222%22 fill=%22%23C2441F%22/%3E%3Crect x=%225%22 y=%222%22 width=%226%22 height=%2212%22 rx=%222%22 fill=%22%23E4572E%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="gaya.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
+</head>
+<body>
+<div id="panggung" class="memuat">
+  <div id="adegan">
+    <canvas id="kanvas" aria-hidden="true"></canvas>
+    <div id="label" aria-hidden="true"></div>
+    <div id="balon-wrap" aria-hidden="true"><div id="balon" class="balon" hidden></div></div>
+    <p id="pesan" class="kecil pesan">Memuat data…</p>
+  </div>
+
+  <!-- BERANDA -->
+  <section id="peta" class="lapisan">
+    <div class="judul">
+      <span class="pill">PDRB 2026 · data eco_id</span>
+      <h1>Peta Ekonomi<br>Kalimantan</h1>
+      <p class="sub">Tinggi tiap provinsi menunjukkan PDRB-nya (Produk Domestik Regional Bruto ADHK, data eco_id): makin tinggi, makin besar ekonominya. Arahkan kursor untuk melihat besar dan lajunya, klik untuk melihat 17 lapangan usahanya.</p>
+    </div>
+    <div class="lensa" id="tw-filter" role="tablist" aria-label="Triwulan 2026" style="position:absolute; top:30px; left:50%; transform:translateX(-50%); z-index:50;"></div>
+    <div class="kartu info-nas">
+      <div><span class="kecil">Tahun · harga</span><b>2026 &middot; ADHK 2022=100</b></div>
+      <i class="garis-v"></i>
+      <div><span class="kecil">Pertumbuhan riil Kalimantan (agregat 5 provinsi, c-to-c)</span><b><span id="nas-teks"></span> <span class="kecil">vs 2025</span></b></div>
+    </div>
+    <div class="kartu top5">
+      <div class="kepala"><h2>Peringkat provinsi</h2><span class="kecil">PDRB · tumbuh riil</span></div>
+      <div id="top5"></div>
+    </div>
+    <div class="kartu terpilih" id="terpilih"></div>
+    <p class="sumber">Sumber: eco_id (tabel pdrb, series ADHK 2022=100). Nilai 2026 s.d. Q2 disetahunkan. Pertumbuhan riil = periode sama (c-to-c) 2026 vs 2025. Pembanding &ldquo;Kalimantan&rdquo; = agregat 5 provinsi. Tinggi pulau sebanding PDRB.</p>
+
+    <!-- Tombol kembali ke dashboard (hanya tampil di beranda peta) -->
+    <a href="../index.html" class="ui kembali-index" style="position:absolute; top:30px; right:30px; z-index:9999; padding:14px; background:var(--aksen); border-radius:50%; text-decoration:none; color:#fff; font-weight:bold; box-shadow:0 4px 12px rgba(194,68,31,0.3); width:56px; height:56px; display:flex; align-items:center; justify-content:center; transition:all 0.3s ease;" title="Kembali ke Dashboard" onmouseover="this.style.transform='scale(1.1)'; this.style.boxShadow='0 6px 16px rgba(194,68,31,0.4)'" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 4px 12px rgba(194,68,31,0.3)'">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M11 6l-6 6 6 6"/>
+      </svg>
+    </a>
+  </section>
+
+  <!-- DIORAMA -->
+  <section id="dio" class="lapisan" hidden>
+    <div class="ui kiri-atas">
+      <button class="kembali" id="tbl-peta" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Peta</button>
+      <span class="pill">Diorama · 2026 · ADHK 2022=100</span>
+      <h1 id="dio-nama"></h1>
+      <div class="chips" id="dio-chips"></div>
+    </div>
+    <div class="ui tengah-atas">
+      <div class="kat-tabs" id="dio-kat" role="tablist" aria-label="Kategori">
+        <button type="button" role="tab" data-kat="pdrb" class="on">PDRB</button>
+        <button type="button" role="tab" data-kat="inflasi">Inflasi</button>
+        <button type="button" role="tab" data-kat="pangan">Harga Pangan</button>
+      </div>
+      <div class="lensa" id="lensa" role="tablist" aria-label="Lensa"></div>
+      <div class="lensa" id="pangan-jenis" role="tablist" aria-label="Jenis pasar" style="display:none">
+        <button type="button" role="tab" data-jenis="tradisional" class="on">Pasar Tradisional</button>
+        <button type="button" role="tab" data-jenis="modern">Pasar Modern</button>
+      </div>
+      <p class="jelas" id="jelas"></p>
+      <div class="legenda" id="legenda"></div>
+    </div>
+    <div class="kartu ui sektor-kartu" id="sektor-kartu"></div>
+    <div class="kartu ui daftar">
+      <div class="kepala"><h2 id="daftar-judul">Sektor PDRB</h2><span class="kecil" id="kolom"></span></div>
+      <div id="daftar"></div>
+      <p class="kecil catatan" id="catatan"></p>
+    </div>
+  </section>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

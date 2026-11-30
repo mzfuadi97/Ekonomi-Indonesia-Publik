@@ -1,0 +1,10 @@
+{
+  "generated_at": "2026-11-30T14:45:43.819661+00:00",
+  "periods": [
+    "7d",
+    "30d",
+    "2026-11",
+    "2026-10"
+  ],
+  "model": "gemini-flash-lite-latest"
+}

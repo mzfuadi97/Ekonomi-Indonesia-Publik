@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail PDRB Provinsi</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .chart-container { min-height: 400px; height: 400px; }
+        @media (max-width: 768px) { .chart-container { min-height: 320px; height: 320px; } }
+
+        /* Kartu nilai ADHK/ADHB: 2 per baris di ponsel */
+        @media (max-width: 767px) {
+            #adhkValueCards,
+            #adhbValueCards {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 0.75rem !important;
+            }
+            #adhkValueCards > div,
+            #adhbValueCards > div {
+                padding: 1rem !important;
+            }
+            #adhkValueCards .text-3xl,
+            #adhbValueCards .text-3xl {
+                font-size: 1.5rem !important;
+            }
+        }
+
+        /* Bekukan kolom Kode & Indikator saat tabel digeser horizontal */
+        .yearly-table { --kode-w: 68px; }
+        .yearly-table .sticky-kode,
+        .yearly-table .sticky-indikator {
+            position: sticky;
+            background-color: inherit;
+            z-index: 2;
+        }
+        .yearly-table .sticky-kode {
+            left: 0;
+            white-space: nowrap;
+        }
+        .yearly-table .sticky-indikator {
+            left: var(--kode-w);
+            box-shadow: 2px 0 6px -2px rgba(0, 0, 0, .18);
+        }
+        .yearly-table thead .sticky-kode,
+        .yearly-table thead .sticky-indikator {
+            z-index: 5;
+            background-color: #f3f4f6;
+        }
+        .yearly-table .indikator-label {
+            display: block;
+            width: 190px;
+            white-space: normal;
+            line-height: 1.25;
+        }
+        @media (max-width: 768px) {
+            .yearly-table .indikator-label { width: 140px; }
+        }
+        .indikator-btn {
+            border: 1px solid #d1d5db;
+            background: #fff;
+            color: #4b5563;
+            border-radius: 0.5rem;
+            padding: 0.45rem 0.85rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all .15s ease;
+        }
+        .indikator-btn:hover { border-color: #6366f1; color: #4f46e5; }
+        .indikator-btn.active {
+            background: #4f46e5;
+            border-color: #4f46e5;
+            color: #fff;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    
+    <header id="header" class="text-white py-8 shadow-lg bg-gradient-to-r from-indigo-600 to-purple-600">
+        <div class="container mx-auto px-6">
+            <a id="kembaliDashboard" href="index.html#pdrb" class="text-indigo-100 hover:text-white mb-2 inline-block">
+                <i class="fas fa-arrow-left mr-2"></i>Kembali ke Dashboard Utama
+            </a>
+            <h1 id="provTitle" class="text-4xl font-bold mt-2">
+                <i class="fas fa-map-marker-alt mr-3"></i>
+                <span id="provName">Provinsi</span>
+            </h1>
+            <p class="mt-2 text-indigo-100">Detail PDRB ADHK (Miliar Rupiah)</p>
+        </div>
+    </header>
+    
+    <div class="container mx-auto px-6 py-8">
+
+        <!-- VALUE CARDS: ADHK & ADHB digabung di atas -->
+        <div class="mb-2 flex items-center gap-2">
+            <span class="text-xs font-bold uppercase text-indigo-600 bg-indigo-50 px-2 py-1 rounded">ADHK &mdash; Harga Konstan</span>
+        </div>
+        <div id="adhkValueCards" class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="text-gray-500 text-sm">PDRB Terkini</div>
+                <div id="latestPDRB" class="text-3xl font-bold text-gray-800">-</div>
+                <div class="text-xs text-gray-400">Miliar Rupiah</div>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="text-gray-500 text-sm">Pertumbuhan YoY</div>
+                <div id="pdrbYoY" class="text-3xl font-bold">-</div>
+                <div class="text-xs text-gray-400">Year-over-Year</div>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="text-gray-500 text-sm">Pertumbuhan QoQ</div>
+                <div id="pdrbMoM" class="text-3xl font-bold">-</div>
+                <div class="text-xs text-gray-400">Quarter-over-Quarter</div>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="text-gray-500 text-sm">Periode</div>
+                <div id="dateRange" class="text-lg font-bold text-gray-800">-</div>
+                <div class="text-xs text-gray-400">Rentang data</div>
+            </div>
+        </div>
+
+        <div class="mb-2 flex items-center gap-2">
+            <span class="text-xs font-bold uppercase text-amber-600 bg-amber-50 px-2 py-1 rounded">ADHB &mdash; Harga Berlaku (Nominal)</span>
+        </div>
+        <div id="adhbValueCards" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="text-gray-500 text-sm">PDRB ADHB Terkini</div>
+                <div id="latestADHB" class="text-3xl font-bold text-gray-800">-</div>
+                <div class="text-xs text-gray-400">Miliar Rupiah</div>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="text-gray-500 text-sm">Pertumbuhan YoY</div>
+                <div id="adhbYoY" class="text-3xl font-bold">-</div>
+                <div class="text-xs text-gray-400">Year-over-Year</div>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="text-gray-500 text-sm">Pertumbuhan QoQ</div>
+                <div id="adhbMoM" class="text-3xl font-bold">-</div>
+                <div class="text-xs text-gray-400">Quarter-over-Quarter</div>
+            </div>
+        </div>
+
+        <!-- PDRB Trend: ADHK & ADHB digabung dual-axis -->
+        <div class="bg-white rounded-lg shadow p-6 mb-8">
+            <h2 class="text-xl font-bold mb-4">
+                <i class="fas fa-chart-area text-indigo-600 mr-2"></i>
+                Trend PDRB ADHK vs ADHB (Miliar Rupiah)
+            </h2>
+            <p class="text-xs text-gray-500 mb-2">Sumbu kiri: ADHK (harga konstan). Sumbu kanan: ADHB (harga berlaku/nominal) &mdash; nilainya lebih besar karena termasuk efek inflasi.</p>
+            <div class="chart-container"><canvas id="pdrbChart"></canvas></div>
+        </div>
+
+        <!-- Growth YoY vs QoQ: ADHK & ADHB, masing-masing 1 baris penuh -->
+        <div class="bg-white rounded-lg shadow p-6 mb-6">
+            <h2 class="text-lg font-bold mb-4">
+                <i class="fas fa-chart-bar text-green-600 mr-2"></i>
+                Pertumbuhan ADHK: YoY vs QoQ (%)
+            </h2>
+            <div class="chart-container"><canvas id="growthChart"></canvas></div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6 mb-8">
+            <h2 class="text-lg font-bold mb-4">
+                <i class="fas fa-chart-bar text-amber-600 mr-2"></i>
+                Pertumbuhan ADHB: YoY vs QoQ (%)
+            </h2>
+            <div class="chart-container"><canvas id="adhbGrowthChart"></canvas></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <!-- Lapangan Usaha -->
+            <div class="bg-white rounded-lg shadow p-6">
+                <h2 class="text-xl font-bold mb-4">
+                    <i class="fas fa-industry text-purple-600 mr-2"></i>
+                    PDRB ADHK per Lapangan Usaha (Top 10)
+                </h2>
+                <div class="chart-container"><canvas id="lapanganChart"></canvas></div>
+            </div>
+            <!-- Inflasi -->
+            <div class="bg-white rounded-lg shadow p-6">
+                <h2 class="text-xl font-bold mb-4">
+                    <i class="fas fa-fire text-red-600 mr-2"></i>
+                    Trend Inflasi
+                </h2>
+                <div class="chart-container"><canvas id="inflasiChart"></canvas></div>
+            </div>
+        </div>
+
+        <!-- ===================== Tabel Detail PDRB per Tahun & Kuartal (format laporan BPS) ===================== -->
+        <h2 class="text-2xl font-bold text-gray-800 mb-2 mt-10">
+            <i class="fas fa-calendar-alt text-teal-600 mr-2"></i>
+            Pertumbuhan PDRB per Tahun &amp; Kuartal (2020&ndash;2026)
+        </h2>
+        <p class="text-sm text-gray-500 mb-1">
+            <span class="inline-block w-3 h-3 bg-teal-50 border border-teal-400 rounded-sm mr-1 align-middle"></span>
+            2023&ndash;2026: dipecah per kuartal (Tw-I&ndash;Tw-IV). YoY = kuartal tersebut vs kuartal yang sama tahun sebelumnya.
+        </p>
+        <p class="text-sm text-gray-500 mb-4">
+            <span class="inline-block w-3 h-3 bg-gray-200 border border-gray-400 rounded-sm mr-1 align-middle"></span>
+            2020&ndash;2022: satu nilai per tahun (total 4 kuartal). YoY = total tahun ini vs total tahun sebelumnya.
+            Garis tebal vertikal memisahkan antar tahun.
+        </p>
+
+        <div class="mb-4 flex flex-wrap gap-2" id="pdrbIndikatorTabs" role="tablist" aria-label="Indikator PDRB menurut lapangan usaha">
+            <button type="button" class="indikator-btn" data-series-tab="adhk" role="tab">ADHK (Harga Konstan)</button>
+            <button type="button" class="indikator-btn" data-series-tab="adhb" role="tab">ADHB (Harga Berlaku)</button>
+        </div>
+
+        <div class="bg-white rounded-lg shadow p-6 mb-8">
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+                <div>
+                    <h3 class="text-lg font-bold text-indigo-700" id="pdrbTableTitle">ADHK (Harga Konstan)</h3>
+                    <p id="indikatorHint" class="text-sm text-gray-500 mt-1">
+                        Laju pertumbuhan YoY ADHK per lapangan usaha.
+                    </p>
+                </div>
+                <div id="indikatorToggle" class="flex flex-wrap gap-2" role="tablist" aria-label="Indikator turun lintasan">
+                    <button type="button" class="indikator-btn active" data-mode="laju" role="tab">Laju (YoY)</button>
+                    <button type="button" class="indikator-btn" data-mode="distribusi" role="tab">Distribusi (%)</button>
+                    <button type="button" class="indikator-btn" data-mode="indeks" role="tab">Indeks Implisit</button>
+                </div>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm yearly-table">
+                    <thead id="yearlyHeadPdrb" class="bg-gray-100"></thead>
+                    <tbody id="yearlyTablePdrb"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="mb-4 flex flex-wrap gap-2" id="pengeluaranSeriesTabs" role="tablist" aria-label="PDRB Pengeluaran ADHK ADHB">
+            <button type="button" class="indikator-btn active" data-series-tab="adhk" role="tab">ADHK (Harga Konstan)</button>
+            <button type="button" class="indikator-btn" data-series-tab="adhb" role="tab">ADHB (Harga Berlaku)</button>
+        </div>
+
+        <div class="bg-white rounded-lg shadow p-6 mb-8">
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+                <div>
+                    <h3 class="text-lg font-bold text-green-700" id="pengeluaranTitle">PDRB Pengeluaran: Laju &amp; Distribusi (ADHK)</h3>
+                    <p id="pengeluaranHint" class="text-sm text-gray-500 mt-1">
+                        Laju pertumbuhan YoY ADHK per komponen pengeluaran.
+                    </p>
+                </div>
+                <div id="pengeluaranToggle" class="flex flex-wrap gap-2" role="tablist" aria-label="PDRB Pengeluaran">
+                    <button type="button" class="indikator-btn active" data-mode="laju" role="tab">Laju (YoY)</button>
+                    <button type="button" class="indikator-btn" data-mode="distribusi" role="tab">Distribusi (%)</button>
+                </div>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm yearly-table">
+                    <thead id="yearlyHeadPengeluaran" class="bg-gray-100"></thead>
+                    <tbody id="yearlyPengeluaranTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="status" class="text-center text-gray-500">Loading...</div>
+    </div>
+    
+    <script>
+        const PROV_MAP = {
+            'kalbar': 'Kalimantan Barat',
+            'kalsel': 'Kalimantan Selatan',
+            'kalteng': 'Kalimantan Tengah',
+            'kaltim': 'Kalimantan Timur',
+            'kaltara': 'Kalimantan Utara'
+        };
+        
+        function getProvFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            const slug = params.get('prov') || 'kalsel';
+            return PROV_MAP[slug] || 'Kalimantan Selatan';
+        }
+
+        function aturTautanKembali() {
+            const params = new URLSearchParams(window.location.search);
+            const tab = params.get('from');
+            const valid = ['overview', 'pdrb', 'inflasi', 'sekda', 'pangan',
+                'survei', 'laporan', 'tambahan', 'proyeksi'];
+            document.getElementById('kembaliDashboard').href =
+                'index.html#' + (valid.includes(tab) ? tab : 'pdrb');
+        }
+
+        aturTautanKembali();
+
+        async function loadProvinsi() {
+            try {
+                const provName = getProvFromURL();
+                document.getElementById('provName').textContent = provName;
+                document.title = 'Detail PDRB - ' + provName;
+                
+                const response = await fetch('./data.json');
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const data = await response.json();
+                
+                const pd = data.provinces[provName];
+                if (!pd) throw new Error('Data provinsi tidak ditemukan');
+                
+                // Value cards
+                const latest = pd.latest;
+                document.getElementById('latestPDRB').textContent = latest.nilai_miliar.toFixed(2);
+                
+                const yoyEl = document.getElementById('pdrbYoY');
+                if (latest.yoy !== null) {
+                    yoyEl.textContent = (latest.yoy >= 0 ? '+' : '') + latest.yoy.toFixed(2) + '%';
+                    yoyEl.className = 'text-3xl font-bold ' + (latest.yoy >= 0 ? 'text-green-600' : 'text-red-600');
+                } else { yoyEl.textContent = 'N/A'; }
+                
+                const momEl = document.getElementById('pdrbMoM');
+                if (latest.mom !== null) {
+                    momEl.textContent = (latest.mom >= 0 ? '+' : '') + latest.mom.toFixed(2) + '%';
+                    momEl.className = 'text-3xl font-bold ' + (latest.mom >= 0 ? 'text-green-600' : 'text-red-600');
+                } else { momEl.textContent = 'N/A'; }
+                
+                const dates = pd.timeseries.dates;
+                if (dates.length > 0) {
+                    const y1 = new Date(dates[0]).getFullYear();
+                    const y2 = new Date(dates[dates.length-1]).getFullYear();
+                    document.getElementById('dateRange').textContent = `${y1} - ${y2}`;
+                }
+                
+                // PDRB Trend: ADHK (sumbu kiri) + ADHB (sumbu kanan) digabung dual-axis
+                const adhbForChart = pd.adhb && pd.adhb.timeseries && pd.adhb.timeseries.dates.length > 0 ? pd.adhb : null;
+                const trendDatasets = [{
+                    label: 'ADHK (Miliar)',
+                    data: pd.timeseries.values,
+                    borderColor: 'rgb(99, 102, 241)',
+                    backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                    borderWidth: 2, fill: true, tension: 0.4, pointRadius: 2,
+                    yAxisID: 'yAdhk'
+                }];
+                if (adhbForChart) {
+                    trendDatasets.push({
+                        label: 'ADHB (Miliar)',
+                        data: adhbForChart.timeseries.values,
+                        borderColor: 'rgb(217, 119, 6)',
+                        backgroundColor: 'rgba(217, 119, 6, 0.1)',
+                        borderWidth: 2, fill: true, tension: 0.4, pointRadius: 2,
+                        yAxisID: 'yAdhb'
+                    });
+                }
+                new Chart(document.getElementById('pdrbChart'), {
+                    type: 'line',
+                    data: {
+                        labels: pd.timeseries.dates,
+                        datasets: trendDatasets
+                    },
+                    options: {
+                        responsive: true, maintainAspectRatio: false,
+                        plugins: { legend: { position: 'top' },
+                            tooltip: { callbacks: { label: (ctx) => ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(2) + ' Miliar Rp' } } },
+                        scales: {
+                            x: { ticks: { maxRotation: 45, minRotation: 45, maxTicksLimit: 15 } },
+                            yAdhk: {
+                                type: 'linear', position: 'left',
+                                title: { display: true, text: 'ADHK (Miliar)', color: 'rgb(99, 102, 241)' },
+                                ticks: { callback: (v) => v.toFixed(0) + ' M', color: 'rgb(99, 102, 241)' }
+                            },
+                            yAdhb: {
+                                type: 'linear', position: 'right',
+                                title: { display: true, text: 'ADHB (Miliar)', color: 'rgb(217, 119, 6)' },
+                                ticks: { callback: (v) => v.toFixed(0) + ' M', color: 'rgb(217, 119, 6)' },
+                                grid: { drawOnChartArea: false }
+                            }
+                        }
+                    }
+                });
+                
+                // Growth Chart
+                new Chart(document.getElementById('growthChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: pd.timeseries.dates,
+                        datasets: [
+                            { label: 'YoY (%)', data: pd.timeseries.yoy,
+                              backgroundColor: 'rgba(34, 197, 94, 0.7)', borderColor: 'rgb(34, 197, 94)', borderWidth: 1 },
+                            { label: 'QoQ (%)', data: pd.timeseries.mom,
+                              backgroundColor: 'rgba(59, 130, 246, 0.7)', borderColor: 'rgb(59, 130, 246)', borderWidth: 1 }
+                        ]
+                    },
+                    options: {
+                        responsive: true, maintainAspectRatio: false,
+                        plugins: { legend: { position: 'top' } },
+                        scales: {
+                            x: { ticks: { maxRotation: 45, minRotation: 45, maxTicksLimit: 15 } },
+                            y: { ticks: { callback: (v) => v.toFixed(1) + '%' } }
+                        }
+                    }
+                });
+                
+                // Lapangan Usaha Top 10
+                const top10 = pd.lapangan_usaha.slice(0, 10);
+                new Chart(document.getElementById('lapanganChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: top10.map(l => l.kode),
+                        datasets: [{
+                            label: 'Nilai (Miliar)',
+                            data: top10.map(l => l.nilai_miliar),
+                            backgroundColor: 'rgba(147, 51, 234, 0.7)',
+                            borderColor: 'rgb(147, 51, 234)', borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true, maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: { callbacks: {
+                                title: (ctx) => top10[ctx[0].dataIndex].nama,
+                                label: (ctx) => {
+                                    const l = top10[ctx.dataIndex];
+                                    return [
+                                        l.nilai_miliar.toFixed(2) + ' Miliar Rp',
+                                        'Kontribusi: ' + l.kontribusi.toFixed(2) + '%'
+                                    ];
+                                }
+                            } }
+                        },
+                        scales: { x: { ticks: { callback: (v) => v.toFixed(0) + ' M' } } }
+                    }
+                });
+                
+                // Inflasi (MtM, dihitung dari level IHK; tooltip tambahkan YoY)
+                new Chart(document.getElementById('inflasiChart'), {
+                    type: 'line',
+                    data: {
+                        labels: pd.inflasi.dates,
+                        datasets: [{
+                            label: 'Inflasi MtM (%)',
+                            data: pd.inflasi.values,
+                            borderColor: 'rgb(239, 68, 68)',
+                            backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                            borderWidth: 2, fill: true, tension: 0.3, pointRadius: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true, maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'top' },
+                            tooltip: {
+                                callbacks: {
+                                    label: (ctx) => {
+                                        const idx = ctx.dataIndex;
+                                        const yoy = pd.inflasi.yoy && pd.inflasi.yoy[idx];
+                                        const mtm = ctx.parsed.y;
+                                        const mtmTxt = mtm === null || mtm === undefined ? 'N/A' : mtm.toFixed(2) + '%';
+                                        const yoyTxt = yoy === null || yoy === undefined ? 'N/A' : yoy.toFixed(2) + '%';
+                                        return [`MtM: ${mtmTxt}`, `YoY: ${yoyTxt}`];
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: { ticks: { maxRotation: 45, minRotation: 45, maxTicksLimit: 12 } },
+                            y: { ticks: { callback: (v) => v.toFixed(1) + '%' } }
+                        }
+                    }
+                });
+                
+                // ===================== PDRB ADHB =====================
+                const adhb = pd.adhb;
+                if (adhb && adhb.timeseries && adhb.timeseries.dates.length > 0) {
+                    const adhbLatest = adhb.latest;
+                    document.getElementById('latestADHB').textContent = adhbLatest.nilai_miliar.toFixed(2);
+
+                    const adhbYoyEl = document.getElementById('adhbYoY');
+                    if (adhbLatest.yoy !== null) {
+                        adhbYoyEl.textContent = (adhbLatest.yoy >= 0 ? '+' : '') + adhbLatest.yoy.toFixed(2) + '%';
+                        adhbYoyEl.className = 'text-3xl font-bold ' + (adhbLatest.yoy >= 0 ? 'text-green-600' : 'text-red-600');
+                    } else { adhbYoyEl.textContent = 'N/A'; }
+
+                    const adhbMomEl = document.getElementById('adhbMoM');
+                    if (adhbLatest.mom !== null) {
+                        adhbMomEl.textContent = (adhbLatest.mom >= 0 ? '+' : '') + adhbLatest.mom.toFixed(2) + '%';
+                        adhbMomEl.className = 'text-3xl font-bold ' + (adhbLatest.mom >= 0 ? 'text-green-600' : 'text-red-600');
+                    } else { adhbMomEl.textContent = 'N/A'; }
+
+                    // Trend ADHB sudah digabung ke chart dual-axis 'pdrbChart' di atas.
+
+                    // ADHB Growth Chart (YoY vs QoQ)
+                    new Chart(document.getElementById('adhbGrowthChart'), {
+                        type: 'bar',
+                        data: {
+                            labels: adhb.timeseries.dates,
+                            datasets: [
+                                { label: 'YoY (%)', data: adhb.timeseries.yoy,
+                                  backgroundColor: 'rgba(217, 119, 6, 0.7)', borderColor: 'rgb(217, 119, 6)', borderWidth: 1 },
+                                { label: 'QoQ (%)', data: adhb.timeseries.mom,
+                                  backgroundColor: 'rgba(59, 130, 246, 0.7)', borderColor: 'rgb(59, 130, 246)', borderWidth: 1 }
+                            ]
+                        },
+                        options: {
+                            responsive: true, maintainAspectRatio: false,
+                            plugins: { legend: { position: 'top' } },
+                            scales: {
+                                x: { ticks: { maxRotation: 45, minRotation: 45, maxTicksLimit: 15 } },
+                                y: { ticks: { callback: (v) => v.toFixed(1) + '%' } }
+                            }
+                        }
+                    });
+
+                } else {
+                    document.getElementById('latestADHB').textContent = 'N/A';
+                    document.getElementById('adhbYoY').textContent = 'N/A';
+                    document.getElementById('adhbMoM').textContent = 'N/A';
+                }
+
+                // ===================== Tabel Pertumbuhan YoY per Sektor per Tahun =====================
+                const QUARTER_ORDER = ['Tw-I', 'Tw-II', 'Tw-III', 'Tw-IV'];
+
+                // Header 2 baris: baris-1 = tahun (colspan sesuai jumlah kuartal tersedia
+                // utk tahun recent, atau 1 utk tahun older); baris-2 = label kuartal/kosong.
+                // Kelas border kanan tebal = pemisah antar grup tahun
+                const YEAR_SEP = 'border-r-2 border-gray-400';
+
+                // Ukur lebar kolom Kode agar kolom Indikator bisa menempel tepat di kanannya
+                function aturStickyTabel() {
+                    document.querySelectorAll('.yearly-table').forEach(tbl => {
+                        const th = tbl.querySelector('thead .sticky-kode');
+                        if (!th) return;
+                        const w = th.getBoundingClientRect().width;
+                        if (w > 0) tbl.style.setProperty('--kode-w', w.toFixed(2) + 'px');
+                    });
+                }
+
+                function renderYearlyHead(headId, sektorList, yearsRecent, yearsOlder) {
+                    // Cari union kuartal yang tersedia per tahun recent (dari baris Total/sektor manapun yg terlengkap)
+                    const quartersByYear = {};
+                    yearsRecent.forEach(th => {
+                        let labels = [];
+                        sektorList.forEach(s => {
+                            const q = (s.quarters && s.quarters[th]) || (s.quarters && s.quarters[String(th)]);
+                            if (q) {
+                                const keys = Object.keys(q);
+                                if (keys.length > labels.length) labels = keys;
+                            }
+                        });
+                        quartersByYear[th] = QUARTER_ORDER.filter(q => labels.includes(q));
+                    });
+
+                    let row1 = `<tr>
+                        <th class="px-3 py-2 text-left sticky-kode ${YEAR_SEP}" rowspan="2">Kode</th>
+                        <th class="px-3 py-2 text-left sticky-indikator ${YEAR_SEP}" rowspan="2">Indikator</th>`;
+                    let row2 = `<tr>`;
+                    // Tahun older tidak punya breakdown kuartal: rowspan="2" agar
+                    // baris-2 (label kuartal) TIDAK ikut mengisi kolom ini, sehingga
+                    // label Tw-I/Tw-II dkk tidak bergeser ke kolom tahun yang salah.
+                    yearsOlder.forEach(th => {
+                        row1 += `<th class="px-3 py-2 text-center bg-gray-200 ${YEAR_SEP}" rowspan="2">${th}</th>`;
+                    });
+                    yearsRecent.forEach(th => {
+                        const qs = quartersByYear[th].length || 1;
+                        row1 += `<th class="px-3 py-2 text-center bg-teal-100 ${YEAR_SEP}" colspan="${qs}">${th}</th>`;
+                        quartersByYear[th].forEach((q, qi) => {
+                            const isLastQ = qi === quartersByYear[th].length - 1;
+                            row2 += `<th class="px-2 py-1 text-center bg-teal-50 text-xs ${isLastQ ? YEAR_SEP : ''}">${q}</th>`;
+                        });
+                    });
+                    row1 += `</tr>`;
+                    row2 += `</tr>`;
+                    document.getElementById(headId).innerHTML = row1 + row2;
+                    return quartersByYear;
+                }
+
+                function renderYearlyTable(elId, sektorList, yearsRecent, yearsOlder, quartersByYear) {
+                    const fmtCell = (cell, bg, extraCls) => {
+                        extraCls = extraCls || '';
+                        if (!cell || cell.yoy === null || cell.yoy === undefined) {
+                            return `<td class="px-2 py-2 text-right text-gray-400 ${bg} ${extraCls}">-</td>`;
+                        }
+                        const color = cell.yoy >= 0 ? 'text-green-600' : 'text-red-600';
+                        const text = (cell.yoy >= 0 ? '+' : '') + cell.yoy.toFixed(2) + '%';
+                        const title = cell.nilai !== null ? `Nilai: ${cell.nilai.toLocaleString('id-ID', {maximumFractionDigits: 1})} M` : '';
+                        return `<td class="px-2 py-2 text-right ${color} ${bg} ${extraCls}" title="${title}">${text}</td>`;
+                    };
+                    const fmtValueCell = (cell, bg, extraCls) => {
+                        extraCls = extraCls || '';
+                        if (!cell || cell.nilai === null || cell.nilai === undefined) {
+                            return `<td class="px-2 py-2 text-right text-gray-400 ${bg} ${extraCls}">-</td>`;
+                        }
+                        return `<td class="px-2 py-2 text-right text-gray-700 ${bg} ${extraCls}">${cell.nilai.toLocaleString('id-ID', {maximumFractionDigits: 1})}</td>`;
+                    };
+
+                    // Render satu baris lengkap (dipakai utk baris sektor biasa, dan 2x utk PDRB Total: nilai & YoY)
+                    function buildRow(s, mode, rowBg, labelHtml) {
+                        // mode: 'yoy' (default, growth) atau 'nilai' (nominal, hanya utk baris Total)
+                        let html = `<tr class="${rowBg} border-b">
+                            <td class="px-3 py-2 font-semibold sticky-kode ${YEAR_SEP}">${s.kode}</td>
+                            <td class="px-3 py-2 text-xs sticky-indikator ${YEAR_SEP}"><span class="indikator-label">${labelHtml}</span></td>`;
+                        yearsOlder.forEach((th, idx) => {
+                            const cell = (s.years && (s.years[th] || s.years[String(th)]));
+                            const isLast = idx === yearsOlder.length - 1;
+                            const cls = isLast ? YEAR_SEP : '';
+                            html += mode === 'nilai' ? fmtValueCell(cell, 'bg-gray-50', cls) : fmtCell(cell, 'bg-gray-50', cls);
+                        });
+                        yearsRecent.forEach(th => {
+                            const qData = (s.quarters && (s.quarters[th] || s.quarters[String(th)])) || {};
+                            const qList = quartersByYear[th];
+                            qList.forEach((q, qi) => {
+                                const isLastQ = qi === qList.length - 1;
+                                const cls = isLastQ ? YEAR_SEP : '';
+                                html += mode === 'nilai' ? fmtValueCell(qData[q], '', cls) : fmtCell(qData[q], '', cls);
+                            });
+                        });
+                        html += `</tr>`;
+                        return html;
+                    }
+
+                    let html = '';
+                    sektorList.forEach((s, i) => {
+                        const isTotal = s.nama === 'PDRB Total';
+                        if (isTotal) {
+                            // PDRB Total dipecah jadi 2 baris: YoY (%) lalu Nilai (Miliar)
+                            html += buildRow(s, 'yoy', 'bg-indigo-100 font-semibold', 'YoY PDRB Total (%)');
+                            html += buildRow(s, 'nilai', 'bg-indigo-50 font-semibold', 'PDRB Total (Miliar Rp)');
+                        } else {
+                            const rowBg = i % 2 === 0 ? 'bg-white' : 'bg-gray-50';
+                            html += buildRow(s, 'yoy', rowBg, s.nama);
+                        }
+                    });
+                    document.getElementById(elId).innerHTML = html;
+                }
+
+                let indikatorQuarters = null;
+                let indikatorSeries = 'adhk';
+
+                const PDRB_TABLE_TITLE = {
+                    adhk: 'ADHK (Harga Konstan)',
+                    adhb: 'ADHB (Harga Berlaku)'
+                };
+
+                const INDIKATOR_HINT = {
+                    laju: 'Laju pertumbuhan YoY ADHK per lapangan usaha.',
+                    distribusi: 'Pangsa nilai tambah ADHB sektor terhadap total PDRB ADHB (%).',
+                    indeks: 'Indeks Implisit = ADHB / ADHK × 100.'
+                };
+
+                function getYearlyCell(s, th, q) {
+                    if (!s) return null;
+                    if (q === null) {
+                        return (s.years && (s.years[th] || s.years[String(th)])) || null;
+                    }
+                    const byQ = (s.quarters && (s.quarters[th] || s.quarters[String(th)])) || {};
+                    return byQ[q] || null;
+                }
+
+                function indikatorValue(mode, sector, th, q, adhbByName, activeSeries) {
+                    if (mode === 'laju') {
+                        const source = activeSeries === 'adhb' ? adhbByName.get(sector.nama) : sector;
+                        const cell = getYearlyCell(source, th, q);
+                        return cell ? cell.yoy : null;
+                    }
+                    if (mode === 'distribusi') {
+                        const adhb = adhbByName.get(sector.nama);
+                        const total = adhbByName.get('PDRB Total');
+                        const cell = getYearlyCell(adhb, th, q);
+                        const totalCell = getYearlyCell(total, th, q);
+                        if (!cell || !totalCell || !totalCell.nilai) return null;
+                        return cell.nilai / totalCell.nilai * 100;
+                    }
+                    const adhb = adhbByName.get(sector.nama);
+                    const cellAdhb = getYearlyCell(adhb, th, q);
+                    const cellAdhk = getYearlyCell(sector, th, q);
+                    if (!cellAdhb || !cellAdhk || !cellAdhk.nilai) return null;
+                    return cellAdhb.nilai / cellAdhk.nilai * 100;
+                }
+
+                function fmtIndikatorCell(value, mode, bg, extraCls) {
+                    extraCls = extraCls || '';
+                    if (value === null || value === undefined || !isFinite(value)) {
+                        return `<td class="px-2 py-2 text-right text-gray-400 ${bg} ${extraCls}">-</td>`;
+                    }
+                    let color = 'text-gray-700';
+                    let text;
+                    if (mode === 'laju') {
+                        color = value >= 0 ? 'text-green-600' : 'text-red-600';
+                        text = (value >= 0 ? '+' : '') + value.toFixed(2) + '%';
+                    } else if (mode === 'distribusi') {
+                        text = value.toFixed(2) + '%';
+                    } else {
+                        text = value.toFixed(2);
+                    }
+                    return `<td class="px-2 py-2 text-right ${color} ${bg} ${extraCls}">${text}</td>`;
+                }
+
+                function renderIndikatorTable(mode, quartersByYear) {
+                    const adhkRows = pd.yearly.adhk;
+                    const adhbByName = new Map(pd.yearly.adhb.map(s => [s.nama, s]));
+                    let html = '';
+                    adhkRows.forEach((s, i) => {
+                        const isTotal = s.nama === 'PDRB Total';
+                        const rowBg = isTotal ? 'bg-indigo-50 font-semibold' : (i % 2 === 0 ? 'bg-white' : 'bg-gray-50');
+                        html += `<tr class="${rowBg} border-b">
+                            <td class="px-3 py-2 font-semibold sticky-kode ${YEAR_SEP}">${s.kode || ''}</td>
+                            <td class="px-3 py-2 text-xs sticky-indikator ${YEAR_SEP}"><span class="indikator-label">${s.nama}</span></td>`;
+                        pd.yearly.years_older.forEach((th, idx) => {
+                            const isLast = idx === pd.yearly.years_older.length - 1;
+                            const cls = isLast ? YEAR_SEP : '';
+                            const value = indikatorValue(mode, s, th, null, adhbByName, indikatorSeries);
+                            html += fmtIndikatorCell(value, mode, 'bg-gray-50', cls);
+                        });
+                        pd.yearly.years_recent.forEach(th => {
+                            const qList = quartersByYear[th] || [];
+                            qList.forEach((q, qi) => {
+                                const isLastQ = qi === qList.length - 1;
+                                const cls = isLastQ ? YEAR_SEP : '';
+                                const value = indikatorValue(mode, s, th, q, adhbByName, indikatorSeries);
+                                html += fmtIndikatorCell(value, mode, '', cls);
+                            });
+                        });
+                        html += `</tr>`;
+                    });
+                    document.getElementById('yearlyTablePdrb').innerHTML = html;
+                    aturStickyTabel();
+                }
+
+                function setIndikatorMode(mode) {
+                    if (!indikatorQuarters) return;
+                    document.querySelectorAll('#indikatorToggle .indikator-btn').forEach(btn => {
+                        btn.classList.toggle('active', btn.dataset.mode === mode);
+                    });
+                    document.getElementById('indikatorHint').textContent = INDIKATOR_HINT[mode];
+                    renderIndikatorTable(mode, indikatorQuarters);
+                }
+
+                function setPdrbSeriesTab(series) {
+                    if (!pd || !pd.yearly || !indikatorQuarters) return;
+                    indikatorSeries = series;
+                    document.querySelectorAll('#pdrbIndikatorTabs .indikator-btn').forEach(btn => {
+                        btn.classList.toggle('active', btn.dataset.seriesTab === series);
+                    });
+                    const activeModeBtn = document.querySelector('#indikatorToggle .indikator-btn.active');
+                    const mode = activeModeBtn ? activeModeBtn.dataset.mode : 'laju';
+                    const rows = series === 'adhb' ? pd.yearly.adhb : pd.yearly.adhk;
+                    document.getElementById('pdrbTableTitle').textContent = PDRB_TABLE_TITLE[series];
+                    renderYearlyHead('yearlyHeadPdrb', rows, pd.yearly.years_recent, pd.yearly.years_older);
+                    renderIndikatorTable(mode, indikatorQuarters);
+                }
+
+                let pengeluaranSeries = 'adhk';
+                let pengeluaranQuarters = null;
+
+                const PENGELUARAN_HINT = {
+                    laju: 'Laju pertumbuhan YoY ADHK per komponen pengeluaran.',
+                    distribusi: 'Pangsa komponen terhadap total PDRB pengeluaran ADHK (%); impor tampil negatif.'
+                };
+                const PENGELUARAN_HINT_ADHB = {
+                    laju: 'Laju pertumbuhan YoY ADHB per komponen pengeluaran.',
+                    distribusi: 'Pangsa komponen terhadap total PDRB pengeluaran ADHB (%); impor tampil negatif.'
+                };
+
+                function renderPengeluaranDistribusiTable(mode) {
+                    mode = mode || 'laju';
+                    const tableEl = document.getElementById('yearlyPengeluaranTable');
+                    const py = pd.pengeluaran_yearly;
+                    const rows = py && (py[pengeluaranSeries] || py.komponen);
+                    if (!py || !rows || rows.length === 0) {
+                        tableEl.innerHTML = '<tr><td class="px-3 py-4 text-center text-gray-500">Data distribusi PDRB Pengeluaran belum tersedia.</td></tr>';
+                        return;
+                    }
+                    const headEl = document.getElementById('yearlyHeadPengeluaran');
+                    const yearsRecent = py.years_recent;
+                    const yearsOlder = py.years_older;
+                    if (!pengeluaranQuarters) {
+                        return;
+                    }
+                    const totalRow = rows.find(r => r.nama === 'PDRB Total') || null;
+
+                    const quartersByYear = pengeluaranQuarters;
+                    if (!quartersByYear) return;
+
+                    let row1 = '<tr><th class="px-3 py-2 text-left sticky-kode ' + YEAR_SEP + '" rowspan="2">No</th><th class="px-3 py-2 text-left sticky-indikator ' + YEAR_SEP + '" rowspan="2">Komponen</th>';
+                    let row2 = '<tr>';
+                    yearsOlder.forEach(th => {
+                        row1 += '<th class="px-3 py-2 text-center bg-gray-200 ' + YEAR_SEP + '" rowspan="2">' + th + '</th>';
+                    });
+                    yearsRecent.forEach(th => {
+                        const qs = quartersByYear[th].length || 1;
+                        row1 += '<th class="px-3 py-2 text-center bg-teal-100 ' + YEAR_SEP + '" colspan="' + qs + '">' + th + '</th>';
+                        quartersByYear[th].forEach((q, qi) => {
+                            const isLastQ = qi === quartersByYear[th].length - 1;
+                            row2 += '<th class="px-2 py-1 text-center bg-teal-50 text-xs' + (isLastQ ? ' ' + YEAR_SEP : '') + '">' + q + '</th>';
+                        });
+                    });
+                    headEl.innerHTML = row1 + '</tr>' + row2 + '</tr>';
+
+                    const getCell = (s, th, q) => {
+                        if (!s) return null;
+                        if (q === null) {
+                            return (s.years && (s.years[th] || s.years[String(th)])) || null;
+                        }
+                        const byQ = (s.quarters && (s.quarters[th] || s.quarters[String(th)])) || {};
+                        return byQ[q] || null;
+                    };
+                    const shareFor = (s, th, q) => {
+                        const cell = getCell(s, th, q);
+                        const totalCell = getCell(totalRow, th, q);
+                        if (mode === 'laju') return cell ? (cell.yoy === undefined ? null : cell.yoy) : null;
+                        if (!cell || !totalCell || !totalCell.nilai) return null;
+                        return cell.nilai / totalCell.nilai * 100;
+                    };
+                    const fmtShare = (value, bg, extraCls) => {
+                        if (value === null || value === undefined || !isFinite(value)) {
+                            return `<td class="px-2 py-2 text-right text-gray-400 ${bg} ${extraCls}">-</td>`;
+                        }
+                        let color = 'text-gray-700';
+                        let text;
+                        if (mode === 'laju') {
+                            color = value >= 0 ? 'text-green-600' : 'text-red-600';
+                            text = (value >= 0 ? '+' : '') + value.toFixed(2) + '%';
+                        } else {
+                            color = value < 0 ? 'text-red-600' : 'text-gray-700';
+                            text = value.toFixed(2) + '%';
+                        }
+                        return `<td class="px-2 py-2 text-right ${color} ${bg} ${extraCls}">${text}</td>`;
+                    };
+
+                    let html = '';
+                    rows.forEach((s, i) => {
+                        const isTotal = s.nama === 'PDRB Total';
+                        const rowBg = isTotal ? 'bg-green-50 font-semibold' : ((i % 2 === 0) ? 'bg-white' : 'bg-gray-50');
+                        html += `<tr class="${rowBg} border-b">
+                            <td class="px-3 py-2 font-semibold sticky-kode ${YEAR_SEP}">${isTotal ? '' : i}</td>
+                            <td class="px-3 py-2 text-xs sticky-indikator ${YEAR_SEP}"><span class="indikator-label">${s.nama}</span></td>`;
+                        yearsOlder.forEach((th, idx) => {
+                            const isLast = idx === yearsOlder.length - 1;
+                            const cls = isLast ? YEAR_SEP : '';
+                            html += fmtShare(shareFor(s, th, null), 'bg-gray-50', cls);
+                        });
+                        yearsRecent.forEach(th => {
+                            const qList = quartersByYear[th] || [];
+                            qList.forEach((q, qi) => {
+                                const isLastQ = qi === qList.length - 1;
+                                const cls = isLastQ ? YEAR_SEP : '';
+                                html += fmtShare(shareFor(s, th, q), '', cls);
+                            });
+                        });
+                        html += `</tr>`;
+                    });
+                    tableEl.innerHTML = html;
+                    aturStickyTabel();
+                }
+
+                function setPengeluaranMode(mode) {
+                    document.querySelectorAll('#pengeluaranToggle .indikator-btn').forEach(btn => {
+                        btn.classList.toggle('active', btn.dataset.mode === mode);
+                    });
+                    const activeSeries = pengeluaranSeries;
+                    document.getElementById('pengeluaranHint').textContent = (activeSeries === 'adhb' ? PENGELUARAN_HINT_ADHB : PENGELUARAN_HINT)[mode];
+                    document.getElementById('pengeluaranTitle').textContent = 'PDRB Pengeluaran: Laju & Distribusi (' + (activeSeries === 'adhb' ? 'ADHB' : 'ADHK') + ')';
+                    renderPengeluaranDistribusiTable(mode);
+                }
+
+                function setPengeluaranSeries(series) {
+                    pengeluaranSeries = series;
+                    document.querySelectorAll('#pengeluaranSeriesTabs .indikator-btn').forEach(btn => {
+                        btn.classList.toggle('active', btn.dataset.seriesTab === series);
+                    });
+                    const py = pd.pengeluaran_yearly;
+                    const rows = py && (py[series] || py.komponen);
+                    const activeModeBtn = document.querySelector('#pengeluaranToggle .indikator-btn.active');
+                    const mode = activeModeBtn ? activeModeBtn.dataset.mode : 'laju';
+                    document.getElementById('pengeluaranHint').textContent = (series === 'adhb' ? PENGELUARAN_HINT_ADHB : PENGELUARAN_HINT)[mode];
+                    document.getElementById('pengeluaranTitle').textContent = 'PDRB Pengeluaran: Laju & Distribusi (' + (series === 'adhb' ? 'ADHB' : 'ADHK') + ')';
+                    const headEl = document.getElementById('yearlyHeadPengeluaran');
+                    const quartersByYear = {};
+                    py.years_recent.forEach(th => {
+                        let labels = [];
+                        rows.forEach(s => {
+                            const q = (s.quarters && (s.quarters[th] || s.quarters[String(th)])) || {};
+                            const keys = Object.keys(q);
+                            if (keys.length > labels.length) labels = keys;
+                        });
+                        quartersByYear[th] = QUARTER_ORDER.filter(q => labels.includes(q));
+                    });
+                    pengeluaranQuarters = quartersByYear;
+                    let row1 = '<tr><th class="px-3 py-2 text-left sticky-kode ' + YEAR_SEP + '" rowspan="2">No</th><th class="px-3 py-2 text-left sticky-indikator ' + YEAR_SEP + '" rowspan="2">Komponen</th>';
+                    let row2 = '<tr>';
+                    py.years_older.forEach(th => {
+                        row1 += '<th class="px-3 py-2 text-center bg-gray-200 ' + YEAR_SEP + '" rowspan="2">' + th + '</th>';
+                    });
+                    py.years_recent.forEach(th => {
+                        const qs = (quartersByYear[th] || []).length || 1;
+                        row1 += '<th class="px-3 py-2 text-center bg-teal-100 ' + YEAR_SEP + '" colspan="' + qs + '">' + th + '</th>';
+                        (quartersByYear[th] || []).forEach((q, qi) => {
+                            const isLastQ = qi === ((quartersByYear[th] || []).length - 1);
+                            row2 += '<th class="px-2 py-1 text-center bg-teal-50 text-xs' + (isLastQ ? ' ' + YEAR_SEP : '') + '">' + q + '</th>';
+                        });
+                    });
+                    headEl.innerHTML = row1 + '</tr>' + row2 + '</tr>';
+                    renderPengeluaranDistribusiTable(mode);
+                }
+
+                if (pd.yearly) {
+                    document.getElementById('pdrbTableTitle').textContent = PDRB_TABLE_TITLE[indikatorSeries];
+                    indikatorQuarters = renderYearlyHead('yearlyHeadPdrb', pd.yearly.adhk, pd.yearly.years_recent, pd.yearly.years_older);
+                    renderIndikatorTable('laju', indikatorQuarters);
+                    document.querySelectorAll('#pdrbIndikatorTabs .indikator-btn').forEach(btn => {
+                        btn.classList.toggle('active', btn.dataset.seriesTab === indikatorSeries);
+                        btn.addEventListener('click', () => setPdrbSeriesTab(btn.dataset.seriesTab));
+                    });
+                    document.querySelectorAll('#indikatorToggle .indikator-btn').forEach(btn => {
+                        btn.addEventListener('click', () => setIndikatorMode(btn.dataset.mode));
+                    });
+                    document.querySelectorAll('#pengeluaranSeriesTabs .indikator-btn').forEach(btn => {
+                        btn.classList.toggle('active', btn.dataset.seriesTab === pengeluaranSeries);
+                        btn.addEventListener('click', () => setPengeluaranSeries(btn.dataset.seriesTab));
+                    });
+                    {
+                        const py = pd.pengeluaran_yearly;
+                        if (py && py.adhk) {
+                            const rows = py.adhk;
+                            const quartersByYear = {};
+                            py.years_recent.forEach(th => {
+                                let labels = [];
+                                rows.forEach(s => {
+                                    const q = (s.quarters && (s.quarters[th] || s.quarters[String(th)])) || {};
+                                    const keys = Object.keys(q);
+                                    if (keys.length > labels.length) labels = keys;
+                                });
+                                quartersByYear[th] = QUARTER_ORDER.filter(q => labels.includes(q));
+                            });
+                            pengeluaranQuarters = quartersByYear;
+                            const headEl = document.getElementById('yearlyHeadPengeluaran');
+                            let row1 = '<tr><th class="px-3 py-2 text-left sticky-kode ' + YEAR_SEP + '" rowspan="2">No</th><th class="px-3 py-2 text-left sticky-indikator ' + YEAR_SEP + '" rowspan="2">Komponen</th>';
+                            let row2 = '<tr>';
+                            py.years_older.forEach(th => {
+                                row1 += '<th class="px-3 py-2 text-center bg-gray-200 ' + YEAR_SEP + '" rowspan="2">' + th + '</th>';
+                            });
+                            py.years_recent.forEach(th => {
+                                const qs = (quartersByYear[th] || []).length || 1;
+                                row1 += '<th class="px-3 py-2 text-center bg-teal-100 ' + YEAR_SEP + '" colspan="' + qs + '">' + th + '</th>';
+                                (quartersByYear[th] || []).forEach((q, qi) => {
+                                    const isLastQ = qi === ((quartersByYear[th] || []).length - 1);
+                                    row2 += '<th class="px-2 py-1 text-center bg-teal-50 text-xs' + (isLastQ ? ' ' + YEAR_SEP : '') + '">' + q + '</th>';
+                                });
+                            });
+                            headEl.innerHTML = row1 + '</tr>' + row2 + '</tr>';
+                        }
+                    }
+                    renderPengeluaranDistribusiTable('laju');
+                    document.querySelectorAll('#pengeluaranToggle .indikator-btn').forEach(btn => {
+                        btn.addEventListener('click', () => setPengeluaranMode(btn.dataset.mode));
+                    });
+
+                    aturStickyTabel();
+                    window.addEventListener('resize', aturStickyTabel);
+                    if (document.fonts && document.fonts.ready) document.fonts.ready.then(aturStickyTabel);
+                }
+
+                renderPengeluaranDistribusiTable('laju');
+
+                document.getElementById('status').innerHTML = `
+                    <span class="text-green-600"><i class="fas fa-check-circle"></i>
+                    Data ${provName} loaded!</span>`;
+                
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('status').innerHTML = `
+                    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
+                        <strong>Error!</strong> ${error.message}</div>`;
+            }
+        }
+        
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', loadProvinsi);
+        } else { loadProvinsi(); }
+    </script>
+</body>
+</html>
