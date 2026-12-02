@@ -345,6 +345,32 @@
             margin-top: 2px;
         }
 
+        .bi-card-sm.padi-card {
+            container-type: inline-size;
+        }
+
+        .padi-grid {
+            grid-template-columns: minmax(2rem, 0.55fr) repeat(3, minmax(0, 1fr));
+            column-gap: clamp(0.2rem, 2.5cqi, 0.5rem);
+        }
+
+        .padi-head,
+        .padi-label,
+        .padi-growth {
+            font-size: 0.56rem;
+            font-size: clamp(0.42rem, 3.2cqi, 0.58rem);
+            line-height: 1.05;
+            white-space: nowrap;
+        }
+
+        .padi-value {
+            font-size: 0.8rem;
+            font-size: clamp(0.5rem, 4.5cqi, 0.9rem);
+            line-height: 1.05;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
         /* Kartu flat BI: putih kebiruan, border tipis, sudut membulat sedang, TANPA bayangan */
         .bi-card {
             background: var(--bi-card);
@@ -1318,7 +1344,7 @@
             <p class="text-xs font-bold uppercase tracking-wide text-gray-400 mb-2 mt-2">
                 <i class="fas fa-layer-group mr-1"></i>Ringkasan Informasi Tambahan
             </p>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-10">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-10">
                 <!-- NTUP & NTP -->
                 <div class="bi-card-sm">
                     <span class="bi-pill-sm" style="background:#1E4F8A;">NTUP &amp; NTP</span>
@@ -1348,7 +1374,7 @@
                     <p class="ket mt-1" id="overview-apbd-growth"></p>
                 </div>
                 <!-- Produksi Padi -->
-                <div class="bi-card-sm">
+                <div class="bi-card-sm padi-card col-span-2 sm:col-span-1">
                     <span class="bi-pill-sm" style="background:#3F7D4F;">Produksi Padi</span>
                     <div class="flex items-center justify-between gap-2">
                         <div id="overview-padi-total" class="flex-1 min-w-0">-</div>
@@ -4411,32 +4437,32 @@
             
             let htmlPadi = `
                 <div>
-                    <div class="grid grid-cols-4 gap-2 text-center text-sm">
+                    <div class="padi-grid grid text-center text-sm">
                         <div></div>
-                        <div class="text-[9px] font-semibold text-gray-500 uppercase leading-tight">Produksi<br><span class="font-normal normal-case text-gray-400">(rb ton)</span></div>
-                        <div class="text-[9px] font-semibold text-gray-500 uppercase leading-tight">Beras<br><span class="font-normal normal-case text-gray-400">(rb ton)</span></div>
-                        <div class="text-[9px] font-semibold text-gray-500 uppercase leading-tight">Luas Panen<br><span class="font-normal normal-case text-gray-400">(rb ha)</span></div>
+                        <div class="padi-head font-semibold text-gray-500 uppercase leading-tight">Produksi<br><span class="font-normal normal-case text-gray-400">(rb ton)</span></div>
+                        <div class="padi-head font-semibold text-gray-500 uppercase leading-tight">Beras<br><span class="font-normal normal-case text-gray-400">(rb ton)</span></div>
+                        <div class="padi-head font-semibold text-gray-500 uppercase leading-tight">Luas Panen<br><span class="font-normal normal-case text-gray-400">(rb ha)</span></div>
                     </div>
-                    <div class="grid grid-cols-4 gap-2 text-center text-sm">
-                        <div class="text-left flex flex-col justify-center text-[9px] leading-tight text-gray-400 font-medium">
+                    <div class="padi-grid grid text-center text-sm">
+                        <div class="padi-label text-left flex flex-col justify-center text-gray-400 font-medium">
                             <div class="h-5 flex items-center justify-end pr-1">Nilai</div>
                             <div class="h-4 flex items-center justify-end pr-1">MoM</div>
                             <div class="h-4 flex items-center justify-end pr-1">YoY</div>
                         </div>
                         <div>
-                            <div class="font-bold h-5 flex items-center justify-center" style="color:var(--bi-navy)">${rapikanAngka(dIniObj.produksi / 1000, 1)}</div>
-                            <div class="h-4 flex items-center justify-center ${warnaPct(stats[0].mom)} text-[9px] font-semibold">${fmtPct(stats[0].mom)}</div>
-                            <div class="h-4 flex items-center justify-center ${warnaPct(stats[0].yoy)} text-[9px] font-semibold">${fmtPct(stats[0].yoy)}</div>
+                            <div class="padi-value font-bold h-5 flex items-center justify-center" style="color:var(--bi-navy)">${rapikanAngka(dIniObj.produksi / 1000, 1)}</div>
+                            <div class="padi-growth h-4 flex items-center justify-center ${warnaPct(stats[0].mom)} font-semibold">${fmtPct(stats[0].mom)}</div>
+                            <div class="padi-growth h-4 flex items-center justify-center ${warnaPct(stats[0].yoy)} font-semibold">${fmtPct(stats[0].yoy)}</div>
                         </div>
                         <div>
-                            <div class="font-bold h-5 flex items-center justify-center" style="color:var(--bi-navy)">${rapikanAngka(dIniObj.beras / 1000, 1)}</div>
-                            <div class="h-4 flex items-center justify-center ${warnaPct(stats[1].mom)} text-[9px] font-semibold">${fmtPct(stats[1].mom)}</div>
-                            <div class="h-4 flex items-center justify-center ${warnaPct(stats[1].yoy)} text-[9px] font-semibold">${fmtPct(stats[1].yoy)}</div>
+                            <div class="padi-value font-bold h-5 flex items-center justify-center" style="color:var(--bi-navy)">${rapikanAngka(dIniObj.beras / 1000, 1)}</div>
+                            <div class="padi-growth h-4 flex items-center justify-center ${warnaPct(stats[1].mom)} font-semibold">${fmtPct(stats[1].mom)}</div>
+                            <div class="padi-growth h-4 flex items-center justify-center ${warnaPct(stats[1].yoy)} font-semibold">${fmtPct(stats[1].yoy)}</div>
                         </div>
                         <div>
-                            <div class="font-bold h-5 flex items-center justify-center" style="color:var(--bi-navy)">${rapikanAngka(dIniObj.luas / 1000, 1)}</div>
-                            <div class="h-4 flex items-center justify-center ${warnaPct(stats[2].mom)} text-[9px] font-semibold">${fmtPct(stats[2].mom)}</div>
-                            <div class="h-4 flex items-center justify-center ${warnaPct(stats[2].yoy)} text-[9px] font-semibold">${fmtPct(stats[2].yoy)}</div>
+                            <div class="padi-value font-bold h-5 flex items-center justify-center" style="color:var(--bi-navy)">${rapikanAngka(dIniObj.luas / 1000, 1)}</div>
+                            <div class="padi-growth h-4 flex items-center justify-center ${warnaPct(stats[2].mom)} font-semibold">${fmtPct(stats[2].mom)}</div>
+                            <div class="padi-growth h-4 flex items-center justify-center ${warnaPct(stats[2].yoy)} font-semibold">${fmtPct(stats[2].yoy)}</div>
                         </div>
                     </div>
                 </div>`;
