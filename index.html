@@ -4092,7 +4092,6 @@
         let padiGeoJSON = null, padiGeoPromise = null, padiMapObj = null, padiMapLayer = null;
         let padiWilayahTerpilih = null; // kabupaten/kota yang diklik di peta, untuk memfilter grafik tren
         const chartTambahan = {};
-        const BULAN_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
         // Alias nama wilayah: tabel prod_padi -> properti 'nama' di peta_kabkota_kalimantan.geojson
         const ALIAS_PADI_PETA = {
             'Kota Balikpapan': 'Balikpapan', 'Kota Banjar Baru': 'Banjar Baru', 'Kota Banjarmasin': 'Banjarmasin',
@@ -4191,13 +4190,51 @@
         }
 
         // Semua tanggal di frontend ditampilkan dd-mm-yyyy.
-        // Terima YYYY-MM-DD (format data baru, akhir bulan) atau DD-MM-YYYY / DD/MM/YYYY.
+        // Periode bulanan yang tercatat tanggal 01 ditampilkan sebagai akhir bulan.
+        function duaDigit(n) {
+            return String(n).padStart(2, '0');
+        }
+
+        function tanggalAkhirBulan(s) {
+            let m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(s || '');
+            if (!m) return s;
+            const tahun = Number(m[1]);
+            const bulan = Number(m[2]);
+            if (!tahun || bulan < 1 || bulan > 12) return s;
+            if (m[3] && Number(m[3]) !== 1) return s;
+            const akhir = new Date(Date.UTC(tahun, bulan, 0)).getUTCDate();
+            return `${m[1]}-${m[2]}-${duaDigit(akhir)}`;
+        }
+
+        function formatTanggalDDMMYYYY(nilai) {
+            const dt = nilai instanceof Date ? nilai : new Date(nilai);
+            if (isNaN(dt.getTime())) return '-';
+            return `${duaDigit(dt.getDate())}-${duaDigit(dt.getMonth() + 1)}-${dt.getFullYear()}`;
+        }
+
         function formatPeriodeID(s) {
-            let m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+            const iso = tanggalAkhirBulan(s);
+            let m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
             if (m) return m[3] + '-' + m[2] + '-' + m[1];
-            m = /^(\d{2})[-/](\d{2})[-/](\d{4})$/.exec(s || '');
-            if (m) return m[1] + '-' + m[2] + '-' + m[3];
-            return s;
+            m = /^(\d{2})[-/](\d{2})[-/](\d{4})$/.exec(iso || '');
+            if (m) {
+                if (Number(m[1]) !== 1) return m[1] + '-' + m[2] + '-' + m[3];
+                const tahun = Number(m[3]);
+                const bulan = Number(m[2]);
+                if (!tahun || bulan < 1 || bulan > 12) return iso;
+                const akhir = new Date(Date.UTC(tahun, bulan, 0)).getUTCDate();
+                return `${duaDigit(akhir)}-${m[2]}-${m[3]}`;
+            }
+            const namaBulan = ['januari', 'februari', 'maret', 'april', 'mei', 'juni', 'juli', 'agustus', 'september', 'oktober', 'november', 'desember'];
+            m = /^([A-Za-z]+)\s+(\d{4})$/.exec(String(iso || '').trim());
+            if (m) {
+                const bulan = namaBulan.indexOf(m[1].toLowerCase()) + 1;
+                if (bulan) {
+                    const akhir = new Date(Date.UTC(Number(m[2]), bulan, 0)).getUTCDate();
+                    return `${duaDigit(akhir)}-${duaDigit(bulan)}-${m[2]}`;
+                }
+            }
+            return iso;
         }
 
         function kartuStat(label, nilai, sub) {
@@ -5288,7 +5325,7 @@
                 }
                 return `${Math.round(diffHour)} jam lalu`;
             }
-            return dt.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+            return formatTanggalDDMMYYYY(dt);
         }
 
         async function loadBerita(force) {
@@ -5307,11 +5344,7 @@
                 renderBerita();
                 const updated = document.getElementById('berita-updated');
                 if (updated && beritaData.generated_at) {
-                    const dt = new Date(beritaData.generated_at);
-                    const label = dt.toLocaleDateString('id-ID',
-                        { day: 'numeric', month: 'short', year: 'numeric' });
-                    updated.innerHTML = `<i class="fas fa-clock mr-1"></i>Diperbarui ${escBerita(label)}, `
-                        + `${dt.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })} WIB`;
+                    updated.innerHTML = `<i class="fas fa-clock mr-1"></i>Diperbarui ${escBerita(formatWaktuRingkas(beritaData.generated_at))}`;
                 }
                 const sourceCount = document.getElementById('berita-source-count');
                 if (sourceCount && beritaData.sources) sourceCount.textContent = beritaData.sources.length;
@@ -5492,10 +5525,7 @@
             if (!iso) return '-';
             const dt = new Date(iso);
             if (isNaN(dt.getTime())) return '-';
-            return dt.toLocaleString('id-ID', {
-                day: 'numeric', month: 'short', year: 'numeric',
-                hour: '2-digit', minute: '2-digit'
-            }) + ' WIB';
+            return `${formatTanggalDDMMYYYY(dt)} ${duaDigit(dt.getHours())}:${duaDigit(dt.getMinutes())} WIB`;
         }
 
         async function loadSummary(force) {
@@ -6118,7 +6148,7 @@
             list.forEach(k => {
                 const o = document.createElement('option');
                 o.value = k.periode_label;
-                o.textContent = k.periode_label + (k.has_detail ? ' \u2713' : '');
+                o.textContent = formatPeriodeID(k.periode_label) + (k.has_detail ? ' \u2713' : '');
                 perSel.appendChild(o);
             });
             // default: periode pertama yang punya detail, kalau tidak ada ambil pertama
@@ -6163,7 +6193,7 @@
                 katRows += `
                     <tr class="${bg} hover:bg-indigo-50">
                         <td class="px-4 py-2 border">${k.provinsi}</td>
-                        <td class="px-4 py-2 border">${k.periode_label}</td>
+                        <td class="px-4 py-2 border">${formatPeriodeID(k.periode_label)}</td>
                         <td class="px-4 py-2 border text-center">${detail}</td>
                         <td class="px-4 py-2 border text-center">${link}</td>
                     </tr>`;
@@ -6202,7 +6232,7 @@
 
             // Periode
             const anyW = data.wilayah[wilayahList[0]];
-            document.getElementById('survei-periode').textContent = 'Periode: ' + (anyW ? anyW.latest : '-');
+            document.getElementById('survei-periode').textContent = 'Periode: ' + (anyW ? formatPeriodeID(anyW.latest) : '-');
 
             // Kartu IKK per wilayah
             const fmtGrowth = (v) => {
@@ -6266,13 +6296,8 @@
                     order: 1
                 });
             }
-            // Label bulan dalam Bahasa Indonesia, mis. "Sep 2026"
-            const BULAN_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-            const formatBulan = (isoDate) => {
-                const [y, m] = isoDate.split('-');
-                return `${BULAN_ID[parseInt(m, 10) - 1]} ${y}`;
-            };
-            const monthLabels = ts.dates.map(formatBulan);
+            // Label bulan mengikuti format tanggal dashboard.
+            const monthLabels = ts.dates.map(formatPeriodeID);
 
             // MoM dihitung dari titik sebelumnya di timeseries per dataset
             const momAt = (datasetData, idx) => {
@@ -6533,7 +6558,7 @@
                 const avgInflasiMom = inflasiProvs.reduce((sum, p) => sum + (p.inflasi_mtm || 0), 0) / inflasiProvs.length;
                 const avgInflasiYoy = inflasiProvs.reduce((sum, p) => sum + (p.inflasi_yoy || 0), 0) / inflasiProvs.length;
                 document.getElementById('overview-avg-inflasi').textContent = avgInflasi.toFixed(2);
-                document.getElementById('overview-inflasi-period').textContent = `Periode: ${inflasiProvs[0].periode}`;
+                document.getElementById('overview-inflasi-period').textContent = `Periode: ${formatPeriodeID(inflasiProvs[0].periode)}`;
                 document.getElementById('overview-inflasi-growth').innerHTML = overviewGrowthHtml(avgInflasiMom, avgInflasiYoy);
             } else {
                 document.getElementById('overview-avg-inflasi').textContent = 'N/A';
@@ -6557,7 +6582,7 @@
                 const sekdaGrowth = overviewWeightedGrowth(sekdaRows, 'bobot');
                 // Convert Juta to Triliun (divide by 1,000,000)
                 document.getElementById('overview-total-pinjaman').textContent = (totalPinjaman / 1000000).toFixed(2);
-                document.getElementById('overview-sekda-period').textContent = `Periode: ${sekdaPeriode}`;
+                document.getElementById('overview-sekda-period').textContent = `Periode: ${formatPeriodeID(sekdaPeriode)}`;
                 document.getElementById('overview-sekda-growth').innerHTML = overviewGrowthHtml(sekdaGrowth.mom, sekdaGrowth.yoy);
             } else {
                 document.getElementById('overview-total-pinjaman').textContent = 'N/A';
@@ -6572,7 +6597,7 @@
                 if (ikk) {
                     document.getElementById('overview-ikk-nasional').textContent = ikk.nilai.toFixed(1);
                     document.getElementById('overview-ikk-status').textContent = ikk.nilai >= 100 ? 'Optimis (>=100)' : 'Pesimis (<100)';
-                    document.getElementById('overview-survei-period').textContent = `Periode: ${nas.latest}`;
+                    document.getElementById('overview-survei-period').textContent = `Periode: ${formatPeriodeID(nas.latest)}`;
                     document.getElementById('overview-survei-growth').innerHTML = overviewGrowthHtml(ikk.mom, ikk.yoy);
                 }
             } else {
@@ -6787,7 +6812,7 @@
                 ? `IKK ${rapikanAngka(ikk.nilai, 1)} (${kotaSurvei}) · MoM ${fmtPct(ikk.mom)} · YoY ${fmtPct(ikk.yoy)}`
                 : `${prov}: data survei tidak tersedia`);
             setAnalisis('laporan', laporanProv
-                ? `${laporanProv.periode_label} · Tumbuh ${fmtPct(laporanProv.pertumbuhan_yoy)} · Inflasi ${fmtPct(laporanProv.inflasi_yoy)}`
+                ? `${formatPeriodeID(laporanProv.periode_label)} · Tumbuh ${fmtPct(laporanProv.pertumbuhan_yoy)} · Inflasi ${fmtPct(laporanProv.inflasi_yoy)}`
                 : `${prov}: laporan tidak tersedia`);
         }
 
@@ -6811,7 +6836,7 @@
 
             const periods = Object.values(data.periode_by_prov || {});
             document.getElementById('inflasiKelompokPeriode').textContent = periods.length
-                ? `Periode: ${periods.slice().sort().reverse()[0]}`
+                ? `Periode: ${formatPeriodeID(periods.slice().sort().reverse()[0])}`
                 : '';
 
             let html = '';
@@ -7039,7 +7064,7 @@
                     <div class="bi-col-divider pl-0 sm:pl-4" style="border-left:none;">
                         <p class="text-[11px] text-gray-500 uppercase">IHK Umum</p>
                         <p class="bi-number-navy text-2xl">${inflasiProv && inflasiProv.ihk_umum !== null ? inflasiProv.ihk_umum.toFixed(2) : 'N/A'}</p>
-                        <p class="text-xs text-gray-500 mt-1">Basis ${inflasiProv ? (inflasiProv.ihk_tahun_dasar || '-') : '-'} &middot; ${inflasiProv ? (inflasiProv.ihk_periode || inflasiProv.periode) : '-'}</p>
+                        <p class="text-xs text-gray-500 mt-1">Basis ${inflasiProv ? (inflasiProv.ihk_tahun_dasar || '-') : '-'} &middot; ${inflasiProv ? formatPeriodeID(inflasiProv.ihk_periode || inflasiProv.periode) : '-'}</p>
                     </div>
                     <div class="bi-col-divider pl-4">
                         <p class="text-[11px] text-gray-500 uppercase">Inflasi MtM / YoY</p>
@@ -7588,7 +7613,7 @@
                 document.getElementById('status').innerHTML = `
                     <span class="text-green-600"><i class="fas fa-check-circle"></i>
                     Data loaded in ${loadTime}s! PDRB: ${Object.keys(data.provinces).length} provinsi, Inflasi: ${Object.keys(dashboardData.inflasi.provinces).length} provinsi</span>
-                    <br><span class="text-gray-400 text-sm mt-2">Generated: ${new Date(dashboardData.generated_at).toLocaleString('id-ID')}</span>
+                    <br><span class="text-gray-400 text-sm mt-2">Generated: ${formatWaktuRingkas(dashboardData.generated_at)}</span>
                 `;
 
             } catch (error) {
