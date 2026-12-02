@@ -1322,29 +1322,54 @@
                 <!-- NTUP & NTP -->
                 <div class="bi-card-sm">
                     <span class="bi-pill-sm" style="background:#1E4F8A;">NTUP &amp; NTP</span>
-                    <p class="nilai" id="overview-ntp-rata">-</p>
-                    <p class="ket" id="overview-ntp-ket">Rata-rata NTP 5 provinsi</p>
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex-1 min-w-0">
+                            <p class="nilai" id="overview-ntp-rata">-</p>
+                            <p class="ket" id="overview-ntp-ket">Rata-rata NTP 5 provinsi</p>
+                        </div>
+                        <div class="bi-icon-circle" style="background:#1E4F8A; width:34px; height:34px;">
+                            <i class="fas fa-chart-simple text-white" aria-hidden="true" style="font-size:15px; position:relative; z-index:2;"></i>
+                        </div>
+                    </div>
                     <p class="ket mt-1" id="overview-ntp-growth"></p>
                 </div>
                 <!-- APBD -->
                 <div class="bi-card-sm">
                     <span class="bi-pill-sm" style="background:#B45309;">APBD</span>
-                    <p class="nilai" id="overview-apbd-realisasi">-</p>
-                    <p class="ket" id="overview-apbd-ket">Realisasi Belanja seluruh Kalimantan</p>
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex-1 min-w-0">
+                            <p class="nilai" id="overview-apbd-realisasi">-</p>
+                            <p class="ket" id="overview-apbd-ket">Realisasi Belanja seluruh Kalimantan</p>
+                        </div>
+                        <div class="bi-icon-circle" style="background:#B45309; width:34px; height:34px;">
+                            <i class="fas fa-hand-holding-usd text-white" aria-hidden="true" style="font-size:15px; position:relative; z-index:2;"></i>
+                        </div>
+                    </div>
                     <p class="ket mt-1" id="overview-apbd-growth"></p>
                 </div>
                 <!-- Produksi Padi -->
                 <div class="bi-card-sm">
                     <span class="bi-pill-sm" style="background:#3F7D4F;">Produksi Padi</span>
-                    <p class="nilai" id="overview-padi-total">-</p>
-                    <p class="ket" id="overview-padi-ket">Total produksi padi 5 provinsi</p>
-                    <p class="ket mt-1" id="overview-padi-growth"></p>
+                    <div class="flex items-center justify-between gap-2">
+                        <div id="overview-padi-total" class="flex-1 min-w-0">-</div>
+                        <div class="bi-icon-circle" style="background:#3F7D4F; width:34px; height:34px;">
+                            <i class="fas fa-seedling text-white" aria-hidden="true" style="font-size:15px; position:relative; z-index:2;"></i>
+                        </div>
+                    </div>
+                    <p class="ket" id="overview-padi-ket">Data Kementan</p>
                 </div>
                 <!-- RTGS -->
                 <div class="bi-card-sm">
                     <span class="bi-pill-sm" style="background:#5A4A8A;">RTGS</span>
-                    <p class="nilai" id="overview-rtgs-total">-</p>
-                    <p class="ket" id="overview-rtgs-ket">Nilai transaksi RTGS, periode terakhir</p>
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex-1 min-w-0">
+                            <p class="nilai" id="overview-rtgs-total">-</p>
+                            <p class="ket" id="overview-rtgs-ket">Nilai transaksi RTGS, periode terakhir</p>
+                        </div>
+                        <div class="bi-icon-circle" style="background:#5A4A8A; width:34px; height:34px;">
+                            <i class="fas fa-money-check-dollar text-white" aria-hidden="true" style="font-size:15px; position:relative; z-index:2;"></i>
+                        </div>
+                    </div>
                     <p class="ket mt-1" id="overview-rtgs-growth"></p>
                 </div>
             </div>
@@ -4314,17 +4339,73 @@
             document.getElementById('overview-apbd-ket').textContent = `Realisasi Belanja (Triliun Rp) · ${tahunApbd ?? '-'}`;
             document.getElementById('overview-apbd-growth').innerHTML = overviewGrowthHtml(null, apbdYoy, 'MoM', 'YoY');
 
-            const padiProv = (d.padi || []).filter(r => provs5.includes(r.wilayah));
-            const padiPerTahun = {};
-            padiProv.forEach(r => { padiPerTahun[r.tahun] = (padiPerTahun[r.tahun] || 0) + (r.padi || 0); });
-            const tahunPadiList = Object.keys(padiPerTahun).map(Number).sort((a, b) => a - b);
-            const tahunPadi = tahunPadiList.length ? tahunPadiList[tahunPadiList.length - 1] : null;
-            const idxPadi = tahunPadi == null ? -1 : tahunPadiList.indexOf(tahunPadi);
-            const padiYoy = idxPadi > 0 ? overviewPct(padiPerTahun[tahunPadi], padiPerTahun[tahunPadiList[idxPadi - 1]]) : null;
-            const totalPadi = tahunPadi == null ? 0 : padiPerTahun[tahunPadi];
-            document.getElementById('overview-padi-total').textContent = rapikanAngka(totalPadi / 1000, 1);
-            document.getElementById('overview-padi-ket').textContent = `Total produksi padi (ribu ton) · ${tahunPadi ?? '-'}`;
-            document.getElementById('overview-padi-growth').innerHTML = overviewGrowthHtml(null, padiYoy, 'MoM', 'YoY');
+            const padiKem = (d.kementan || []).filter(r => r.komoditas === 'Padi' && provs5.includes(r.provinsi));
+            
+            const dataPerPeriode = {};
+            padiKem.forEach(r => {
+                if (!dataPerPeriode[r.periode]) dataPerPeriode[r.periode] = { produksi: 0, beras: 0, luas: 0 };
+                if (r.indikator === 'Produksi') dataPerPeriode[r.periode].produksi += (r.nilai || 0);
+                else if (r.indikator === 'Produksi Beras') dataPerPeriode[r.periode].beras += (r.nilai || 0);
+                else if (r.indikator === 'Luas Panen') dataPerPeriode[r.periode].luas += (r.nilai || 0);
+            });
+
+            const periodePadiList = Object.keys(dataPerPeriode).sort();
+            const pIni = periodePadiList[periodePadiList.length - 1];
+            const pLalu = periodePadiList[periodePadiList.length - 2];
+            
+            const [yIni, mIni, dIni] = pIni ? pIni.split('-') : [0, 0, 0];
+            const targetYoy = `${parseInt(yIni)-1}-${mIni}`;
+            const pYoy = periodePadiList.find(p => p.startsWith(targetYoy));
+
+            const dIniObj = dataPerPeriode[pIni] || { produksi: 0, beras: 0, luas: 0 };
+            const dLaluObj = dataPerPeriode[pLalu] || { produksi: 0, beras: 0, luas: 0 };
+            const dYoyObj = dataPerPeriode[pYoy] || { produksi: 0, beras: 0, luas: 0 };
+
+            const calcPct = (now, prev) => prev ? ((now - prev) / prev) * 100 : null;
+            
+            const stats = [
+                { label: 'Produksi', val: dIniObj.produksi, unit: 'rb ton', mom: calcPct(dIniObj.produksi, dLaluObj.produksi), yoy: calcPct(dIniObj.produksi, dYoyObj.produksi) },
+                { label: 'Beras', val: dIniObj.beras, unit: 'rb ton', mom: calcPct(dIniObj.beras, dLaluObj.beras), yoy: calcPct(dIniObj.beras, dYoyObj.beras) },
+                { label: 'Luas', val: dIniObj.luas, unit: 'rb ha', mom: calcPct(dIniObj.luas, dLaluObj.luas), yoy: calcPct(dIniObj.luas, dYoyObj.luas) }
+            ];
+
+            const fmtPct = (v) => v == null ? '-' : (v >= 0 ? '+' : '') + v.toFixed(1) + '%';
+            const warnaPct = (v) => v == null ? 'text-gray-400' : v >= 0 ? 'text-green-600' : 'text-red-600';
+            
+            let htmlPadi = `
+                <div>
+                    <div class="grid grid-cols-4 gap-2 text-center text-sm">
+                        <div></div>
+                        <div class="text-[9px] font-semibold text-gray-500 uppercase leading-tight">Produksi<br><span class="font-normal normal-case text-gray-400">(rb ton)</span></div>
+                        <div class="text-[9px] font-semibold text-gray-500 uppercase leading-tight">Beras<br><span class="font-normal normal-case text-gray-400">(rb ton)</span></div>
+                        <div class="text-[9px] font-semibold text-gray-500 uppercase leading-tight">Luas Panen<br><span class="font-normal normal-case text-gray-400">(rb ha)</span></div>
+                    </div>
+                    <div class="grid grid-cols-4 gap-2 text-center text-sm">
+                        <div class="text-left flex flex-col justify-center text-[9px] leading-tight text-gray-400 font-medium">
+                            <div class="h-5 flex items-center justify-end pr-1">Nilai</div>
+                            <div class="h-4 flex items-center justify-end pr-1">MoM</div>
+                            <div class="h-4 flex items-center justify-end pr-1">YoY</div>
+                        </div>
+                        <div>
+                            <div class="font-bold h-5 flex items-center justify-center" style="color:var(--bi-navy)">${rapikanAngka(dIniObj.produksi / 1000, 1)}</div>
+                            <div class="h-4 flex items-center justify-center ${warnaPct(stats[0].mom)} text-[9px] font-semibold">${fmtPct(stats[0].mom)}</div>
+                            <div class="h-4 flex items-center justify-center ${warnaPct(stats[0].yoy)} text-[9px] font-semibold">${fmtPct(stats[0].yoy)}</div>
+                        </div>
+                        <div>
+                            <div class="font-bold h-5 flex items-center justify-center" style="color:var(--bi-navy)">${rapikanAngka(dIniObj.beras / 1000, 1)}</div>
+                            <div class="h-4 flex items-center justify-center ${warnaPct(stats[1].mom)} text-[9px] font-semibold">${fmtPct(stats[1].mom)}</div>
+                            <div class="h-4 flex items-center justify-center ${warnaPct(stats[1].yoy)} text-[9px] font-semibold">${fmtPct(stats[1].yoy)}</div>
+                        </div>
+                        <div>
+                            <div class="font-bold h-5 flex items-center justify-center" style="color:var(--bi-navy)">${rapikanAngka(dIniObj.luas / 1000, 1)}</div>
+                            <div class="h-4 flex items-center justify-center ${warnaPct(stats[2].mom)} text-[9px] font-semibold">${fmtPct(stats[2].mom)}</div>
+                            <div class="h-4 flex items-center justify-center ${warnaPct(stats[2].yoy)} text-[9px] font-semibold">${fmtPct(stats[2].yoy)}</div>
+                        </div>
+                    </div>
+                </div>`;
+
+            document.getElementById('overview-padi-total').innerHTML = htmlPadi;
+            document.getElementById('overview-padi-ket').textContent = `Data Kementan · ${pIni ? formatPeriodeID(pIni) : '-'}`;
 
             const seriRtgs = provs5.map(p => (((d.rtgs['9c_rtgs_regional'][p] || {})['Nilai Transaksi'] || {}).seri) || []);
             const periodeTerakhir = seriRtgs.reduce((acc, s) => s.length ? s[s.length - 1][0] : acc, null);
