@@ -1,10 +1,1127 @@
 {
-  "generated_at": "2026-11-30T14:45:43.819661+00:00",
-  "periods": [
-    "7d",
-    "30d",
-    "2026-11",
-    "2026-10"
-  ],
+  "generated_at": "2026-12-05T14:41:35.417803+00:00",
+  "periods": {
+    "7d": {
+      "summary": {
+        "headline": "Neraca Perdagangan dan Inflasi Nasional Terjaga di Tengah Dinamika Kebijakan Ekonomi Regional",
+        "narrative": "Perekonomian nasional pada awal Desember 2026 mencatatkan surplus neraca perdagangan yang berlanjut serta inflasi IHK November yang tetap terjaga. Sementara itu, di wilayah Kalimantan, berbagai program penguatan UMKM, stabilisasi harga melalui pasar murah menyambut Natal dan Tahun Baru, serta pertumbuhan sektor ketenagalistrikan menjadi fokus utama pembangunan.",
+        "what": "Perkembangan indikator makroekonomi nasional seperti surplus perdagangan dan inflasi, serta penguatan ekonomi kerakyatan dan infrastruktur di Kalimantan.",
+        "who": "Pemerintah Pusat, Bank Indonesia, Kementerian Perdagangan, Bappenas, serta Pemerintah Daerah di Kalimantan.",
+        "when": "28 November 2026 - 05 Desember 2026",
+        "where": "Indonesia dan Kalimantan",
+        "why": "Penting untuk memantau stabilitas harga, kinerja sektor eksternal, serta dukungan terhadap UMKM dan sektor padat karya menjelang akhir tahun.",
+        "how": "Koordinasi antara pemerintah dan Bank Indonesia dalam memperkuat sektor padat karya, penyediaan pasar murah untuk Nataru, serta sinergi hilirisasi komoditas.",
+        "topics": [
+          {
+            "name": "Perdagangan dan Komoditas",
+            "count_articles": 4,
+            "count_posts": 2,
+            "summary": "Surplus neraca perdagangan Indonesia berlanjut meski mengalami penyusutan, sementara harga referensi CPO Desember tercatat turun.",
+            "examples": [
+              "Surplus Neraca Perdagangan Berlanjut",
+              "Kemendag: Harga Referensi CPO Desember Turun 2,83 Persen",
+              "Surplus perdagangan Indonesia menyusut tajam."
+            ]
+          },
+          {
+            "name": "Moneter dan Fiskal",
+            "count_articles": 5,
+            "count_posts": 1,
+            "summary": "Inflasi IHK November 2026 tetap terjaga dengan baik berkat sinergi kebijakan moneter dan fiskal, diiringi evaluasi insentif pajak.",
+            "examples": [
+              "Inflasi IHK November 2026 Tetap Terjaga",
+              "Belanja Perpajakan Tembus Rp520 Triliun, Wamenkeu Nurkholisoh Dorong Evaluasi Efektivitas Insentif Pajak",
+              "Pencairan Bantuan Subsidi Upah (BSU) 2026 tak sepenuhnya rampung tahun ini."
+            ]
+          },
+          {
+            "name": "UMKM dan Ekonomi Daerah",
+            "count_articles": 9,
+            "count_posts": 0,
+            "summary": "Penguatan UMKM di Kalimantan melalui digitalisasi, penghargaan belanja publik terbaik, serta penyelenggaraan pasar murah jelang Nataru.",
+            "examples": [
+              "KDKMP jadi pengungkit ekonomi di Kalimantan Tengah",
+              "Kaltara terima penghargaan belanja publik terbaik UMKM Awards 2026",
+              "Sambut Nataru, Disperindag Malinau gelar pasar murah di tiga kecamatan"
+            ]
+          },
+          {
+            "name": "Infrastruktur dan Energi",
+            "count_articles": 4,
+            "count_posts": 0,
+            "summary": "Pertumbuhan penjualan listrik di Kalimantan Timur dan Utara serta percepatan pembangunan infrastruktur kesehatan dan logistik.",
+            "examples": [
+              "Penjualan listrik PLN UID Kaltimra tumbuh 22,66 persen",
+              "DPRD Palangka Raya harapkan pembangunan Puskesmas Kayon rampung Desember",
+              "Penerapan Zero Over Dimension Over Loading (ODOL) pada 2027"
+            ]
+          }
+        ],
+        "watchlist": [
+          "Dinamika harga komoditas ekspor utama seperti CPO menjelang akhir tahun",
+          "Kesiapan pasokan dan stabilitas harga bahan pokok menghadapi libur Natal dan Tahun Baru di daerah",
+          "Implementasi kebijakan logistik nasional dan penyiapan armada menjelang aturan ODOL 2027"
+        ],
+        "sentiment": "positif",
+        "confidence": "tinggi",
+        "generated_by": "gemini",
+        "model": "gemini-flash-lite-latest",
+        "article_count": 305,
+        "social_count": 452
+      },
+      "generated_at": "2026-12-05T14:41:01.214888+00:00",
+      "social_count": 452,
+      "label": "7 hari terakhir",
+      "period_key": "7d",
+      "article_count": 305,
+      "fingerprint": "38085f112ddcf1d1b6aba0387674fd8938395039",
+      "end": "2026-12-05T21:40:57.008117+07:00",
+      "available": true,
+      "start": "2026-11-28T21:40:57.008117+07:00"
+    },
+    "30d": {
+      "summary": {
+        "headline": "Surplus Perdagangan Menyusut dan Sinergi Kebijakan Ekonomi Nasional Warnai Periode November-Desember 2026",
+        "narrative": "Perekonomian nasional pada akhir 2026 diwarnai oleh menyusutnya surplus neraca perdagangan akibat pertumbuhan impor yang melampaui ekspor, di tengah terjaganya inflasi IHK dan langkah-langkah penguatan sektor padat karya serta UMKM oleh pemerintah dan Bank Indonesia. Di sisi lain, dinamika regional Kalimantan menunjukkan penguatan ekonomi lokal melalui digitalisasi UMKM, pembangunan infrastruktur, dan stabilisasi harga jelang Natal dan Tahun Baru.",
+        "what": "Penyusutan surplus neraca perdagangan nasional, penguatan sektor UMKM dan padat karya, serta persiapan ekonomi daerah menghadapi Natal dan Tahun Baru 2026/2027.",
+        "who": "Pemerintah, Bank Indonesia, Kementerian Perdagangan, Kementerian Keuangan, Bappenas, dan pemerintah daerah di Kalimantan.",
+        "when": "05 November 2026 - 05 December 2026",
+        "where": "Indonesia dan wilayah Kalimantan (Kalimantan Utara, Kalimantan Tengah, Kalimantan Timur)",
+        "why": "Penting untuk memantau ketahanan eksternal ekonomi nasional, stabilitas harga, serta efektivitas stimulus fiskal dan moneter di tengah tantangan global.",
+        "how": "Pemerintah dan Bank Indonesia memperkuat sinergi sektor padat karya dan digitalisasi UMKM, sementara pemda menyiapkan pasar murah dan pengendalian inflasi menyambut libur akhir tahun.",
+        "topics": [
+          {
+            "name": "Perdagangan dan Eksternal",
+            "count_articles": 3,
+            "count_posts": 2,
+            "summary": "Surplus neraca perdagangan Indonesia menyusut karena pertumbuhan impor melampaui ekspor, sementara harga referensi CPO Desember turun 2,83 persen.",
+            "examples": [
+              "Surplus Neraca Perdagangan Berlanjut",
+              "Surplus perdagangan Indonesia menyusut tajam."
+            ]
+          },
+          {
+            "name": "UMKM dan Ekonomi Daerah",
+            "count_articles": 8,
+            "count_posts": 0,
+            "summary": "Penguatan ekonomi kerakyatan melalui digitalisasi UMKM, penghargaan belanja publik, serta persiapan pasar murah menjelang Nataru di Kalimantan.",
+            "examples": [
+              "KDKMP jadi pengungkit ekonomi di Kalimantan Tengah",
+              "Sambut Nataru, Disperindag Malinau gelar pasar murah di tiga kecamatan"
+            ]
+          },
+          {
+            "name": "Moneter, Fiskal, dan Kebijakan",
+            "count_articles": 6,
+            "count_posts": 1,
+            "summary": "Inflasi IHK November 2026 terjaga, sinergi sektor padat karya diperkuat, dan evaluasi insentif pajak serta belanja perpajakan terus didorong.",
+            "examples": [
+              "Inflasi IHK November 2026 Tetap Terjaga",
+              "Pemerintah dan Bank Indonesia Bersama Perkuat Kinerja Sektor Padat Karya"
+            ]
+          }
+        ],
+        "watchlist": [
+          "Perkembangan neraca perdagangan dan nilai tukar Rupiah",
+          "Stabilitas harga pangan dan kelancaran logistik menjelang Natal 2026 dan Tahun Baru 2027",
+          "Realisasi penyaluran BSU dan stimulus fiskal tahap berikutnya"
+        ],
+        "sentiment": "netral",
+        "confidence": "tinggi",
+        "generated_by": "gemini",
+        "model": "gemini-flash-lite-latest",
+        "article_count": 402,
+        "social_count": 959
+      },
+      "generated_at": "2026-12-05T14:41:04.491022+00:00",
+      "social_count": 959,
+      "label": "30 hari terakhir",
+      "period_key": "30d",
+      "article_count": 402,
+      "fingerprint": "4f5c978edd95923e3a9ba2e19f7a61d62c8e5cee",
+      "end": "2026-12-05T21:40:57.008117+07:00",
+      "available": true,
+      "start": "2026-11-05T21:40:57.008117+07:00"
+    },
+    "2026-11": {
+      "type": "month",
+      "label": "November 2026",
+      "weeks": {
+        "1": {
+          "summary": {
+            "headline": "Pertumbuhan Ekonomi Kuartal III-2026 Melampaui Ekspektasi Nasional di Tengah Beragam Capaian Kinerja Ekonomi Regional Kalimantan",
+            "narrative": "Perekonomian nasional pada kuartal III-2026 melaju di atas ekspektasi meski manfaat pertumbuhannya belum merata, sejalan dengan rilis data makroekonomi, ketenagakerjaan, pertanian, dan perdagangan dari berbagai provinsi di Kalimantan. Indeks Manufaktur Indonesia (IKBM) juga tercatat berada pada posisi ekspansi sebesar 52,75, sementara Badan Pusat Statistik (BPS) di berbagai wilayah Kalimantan melaporkan tingkat pertumbuhan ekonomi, IPM, TPT, serta perkembangan ekspor-impor periode September hingga Oktober 2026.",
+            "what": "Rilis data ekonomi makro kuartal III-2026, ketenagakerjaan, pertanian, perdagangan luar negeri, dan Indeks Pembangunan Manusia (IPM) di tingkat nasional dan regional Kalimantan.",
+            "who": "BPS Indonesia, BPS Provinsi se-Kalimantan, Otorita IKN, dan media nasional",
+            "when": "01 - 07 November 2026",
+            "where": "Nasional dan wilayah Kalimantan",
+            "why": "Memberikan gambaran komprehensif mengenai kinerja perekonomian regional dan nasional triwulan III-2026 sebagai acuan evaluasi kebijakan dan kesejahteraan masyarakat.",
+            "how": "Pemerintah dan lembaga statistik mempublikasikan data pertumbuhan ekonomi, tingkat pengangguran terbuka, NTP, serta perkembangan infrastruktur di kawasan IKN untuk mengukur efektivitas pembangunan.",
+            "topics": [
+              {
+                "name": "Ekonomi Makro & Nasional",
+                "count_articles": 5,
+                "count_posts": 0,
+                "summary": "Pertumbuhan ekonomi kuartal III-2026 nasional melampaui ekspektasi, disertai catatan pertumbuhan ekonomi di berbagai provinsi Kalimantan seperti Kalsel (4,97%), Kaltim (3,39%), dan Kalbar (5,24%).",
+                "examples": [
+                  "Ekonomi Kuartal III-2026 Melaju di Atas Ekspektasi, Manfaat Pertumbuhan Belum Merata",
+                  "Pertumbuhan Ekonomi Provinsi Kalimantan Selatan Triwulan III Tahun 2026 Tumbuh 4,97 persen (Y-on-Y)"
+                ]
+              },
+              {
+                "name": "Ketenagakerjaan & Pembangunan Manusia",
+                "count_articles": 10,
+                "count_posts": 0,
+                "summary": "Publikasi data Tingkat Pengangguran Terbuka (TPT) dan Indeks Pembangunan Manusia (IPM) Agustus-November 2026 di berbagai provinsi Kalimantan.",
+                "examples": [
+                  "Tingkat Pengangguran Terbuka (TPT) Agustus 2026 Provinsi Kalimatan Selatan sebesar 4,04 persen",
+                  "Indeks Pembangunan Manusia (IPM) Kalimantan Timur tahun 2026 mencapai 80,09"
+                ]
+              },
+              {
+                "name": "Perdagangan Luar Negeri & NTP",
+                "count_articles": 9,
+                "count_posts": 0,
+                "summary": "Perkembangan ekspor-impor September 2026 serta fluktuasi Nilai Tukar Petani (NTP) di beberapa provinsi wilayah Kalimantan.",
+                "examples": [
+                  "Ekspor Kalimantan Selatan September 2026 sebesar US$1.050,28 juta, turun 2,02 persen",
+                  "Nilai Tukar Petani (NTP) Provinsi Kalimantan Timur Oktober 2026 turun 2,35 persen"
+                ]
+              },
+              {
+                "name": "Pembangunan IKN",
+                "count_articles": 5,
+                "count_posts": 0,
+                "summary": "Perkembangan penataan wilayah, peta titik CCTV dan smart poles, serta agenda edukasi seperti Nusantara NExT 2026 di KIPP IKN.",
+                "examples": [
+                  "Peta Sebaran Titik CCTV di KIPP IKN",
+                  "Nusantara NExT 2026 × IT Fest"
+                ]
+              },
+              {
+                "name": "Pertanian & Sektoral Lainnya",
+                "count_articles": 2,
+                "count_posts": 0,
+                "summary": "Estimasi luas panen padi dan produksi gabah kering giling (GKG) di Kalimantan Selatan dan Kalimantan Utara tahun 2026.",
+                "examples": [
+                  "Tahun 2026 luas panen padi di Kalimantan Selatan diperkirakan mencapai 273,32 ribu hektare",
+                  "Luas panen padi di Provinsi Kalimantan Utara pada 2026 diperkirakan mencapai 9.608 hektare"
+                ]
+              }
+            ],
+            "watchlist": [
+              "Dinamika inflasi bulanan di provinsi-provinsi Kalimantan",
+              "Realisasi pemerataan manfaat pertumbuhan ekonomi nasional dan regional",
+              "Perkembangan lanjutan infrastruktur dan investasi di IKN"
+            ],
+            "sentiment": "positif",
+            "confidence": "tinggi",
+            "generated_by": "gemini",
+            "model": "gemini-flash-lite-latest",
+            "article_count": 36,
+            "social_count": 0
+          },
+          "generated_at": "2026-12-05T14:41:20.345352+00:00",
+          "social_count": 0,
+          "label": "November 2026 - Minggu 1",
+          "period_key": "2026-11:1",
+          "article_count": 36,
+          "fingerprint": "f3d6e12f33fe9b8abc8364199f3034401f1f7372",
+          "end": "2026-11-07T23:59:59+07:00",
+          "available": true,
+          "start": "2026-11-01T00:00:00+07:00"
+        },
+        "2": {
+          "summary": {
+            "headline": "Fokus Pembangunan Berkelanjutan di IKN dan Kebijakan Strategis Nasional Warnai Pekan Kedua November 2026",
+            "narrative": "Periode 08-14 November 2026 diwarnai oleh penguatan tata ruang dan pengelolaan lingkungan di Ibu Kota Nusantara (IKN) serta berbagai isu strategis nasional mulai dari komitmen investasi rendah karbon, pasar modal, hingga kebijakan makroekonomi dan korporasi. Otorita IKN secara aktif menerbitkan regulasi wilayah perencanaan dan mitigasi lingkungan, sementara isu nasional mencakup status pasar modal Indonesia oleh FTSE Russell dan penggunaan mata uang lokal dalam industri migas dan tambang.",
+            "what": "Perkembangan pembangunan wilayah IKN dan dinamika kebijakan ekonomi serta investasi nasional",
+            "who": "Otorita IKN, Bappenas, Pemerintah, dan pelaku industri",
+            "when": "08 November 2026 00:00 - 14 November 2026 23:59 WIB",
+            "where": "Kalimantan Timur dan Nasional",
+            "why": "Menentukan arah perencanaan tata ruang, keberlanjutan lingkungan, serta stabilitas dan daya tarik investasi domestik maupun global",
+            "how": "Melalui penerbitan regulasi tata ruang IKN, dorongan investasi hijau, serta evaluasi status pasar modal",
+            "topics": [
+              {
+                "name": "Pembangunan dan Tata Ruang IKN",
+                "count_articles": 6,
+                "count_posts": 0,
+                "summary": "Fokus pada Rencana Detail Tata Ruang (RDTR) berbagai wilayah perencanaan di IKN serta standar operasional pengelolaan lingkungan dan penanggulangan bencana.",
+                "examples": [
+                  "RDTR Pola Ruang WP 3 IKN Selatan",
+                  "Peta Klaster Kebakaran Hutan dan Lahan (Karhutla) IKN",
+                  "Keputusan Kepala Otorita Ibu Kota Nusantara Nomor 217 Tahun 2026"
+                ]
+              },
+              {
+                "name": "Investasi dan Pembangunan Rendah Karbon",
+                "count_articles": 3,
+                "count_posts": 0,
+                "summary": "Bappenas mendorong perencanaan dan pembiayaan investasi rendah karbon serta ekonomi biru di forum internasional seperti COP31.",
+                "examples": [
+                  "Bappenas Bahas Penguatan Perencanaan dan Pembiayaan untuk Mendorong Investasi Rendah Karbon di COP31",
+                  "Bappenas Dorong Penguatan Investasi Ekonomi Biru ASEAN untuk Percepat Aksi Iklim"
+                ]
+              },
+              {
+                "name": "Pasar Modal dan Sektor Keuangan",
+                "count_articles": 0,
+                "count_posts": 2,
+                "summary": "FTSE Russell mempertahankan status pasar modal Indonesia sebagai Secondary Emerging Market dengan memperpanjang periode evaluasi reformasi.",
+                "examples": [
+                  "FTSE Russell mempertahankan status pasar modal Indonesia sebagai Secondary Emerging Market"
+                ]
+              },
+              {
+                "name": "Industri Otomotif dan Transportasi",
+                "count_articles": 0,
+                "count_posts": 4,
+                "summary": "Perkembangan pameran otomotif seperti Astra Auto Fest 2026, profil pembiayaan pembelian mobil, serta dukungan transportasi umum untuk konser global di DKI Jakarta.",
+                "examples": [
+                  "Opening Ceremony Astra Auto Fest 2026 resmi dibuka",
+                  "Bos Daihatsu Ungkap 75% Pembeli Mobil RI Nyicil",
+                  "Pemprov DKI Jakarta siap mendukung kesuksesan konser global dengan memperpanjang jadwal operasional transportasi umum"
+                ]
+              },
+              {
+                "name": "Kebijakan Bisnis dan Energi",
+                "count_articles": 0,
+                "count_posts": 3,
+                "summary": "Peringatan Presiden terhadap pengusaha yang membawa keuntungan ke luar negeri serta kebijakan penggunaan yuan pada industri migas dan tambang.",
+                "examples": [
+                  "Presiden Prabowo Subianto menyentil pengusaha yang membawa keuntungan yang diperoleh ke luar negeri",
+                  "Dolar Ditinggal! Industri Migas-Tambang RI Kini Bisa Pakai Yuan"
+                ]
+              }
+            ],
+            "watchlist": [
+              "Perkembangan lanjutan realisasi investasi rendah karbon pasca-COP31",
+              "Implementasi RDTR dan penanganan lingkungan di IKN",
+              "Dampak kebijakan penggunaan mata uang lokal/yuan pada sektor migas dan tambang"
+            ],
+            "sentiment": "netral",
+            "confidence": "tinggi",
+            "generated_by": "gemini",
+            "model": "gemini-flash-lite-latest",
+            "article_count": 14,
+            "social_count": 293
+          },
+          "generated_at": "2026-12-05T14:41:25.248364+00:00",
+          "social_count": 293,
+          "label": "November 2026 - Minggu 2",
+          "period_key": "2026-11:2",
+          "article_count": 14,
+          "fingerprint": "079ae2ab852412ebe99d096b4cef891319984708",
+          "end": "2026-11-14T23:59:59+07:00",
+          "available": true,
+          "start": "2026-11-08T00:00:00+07:00"
+        },
+        "3": {
+          "summary": {
+            "headline": "Penguatan Investasi Nasional, Kerja Sama Internasional, dan Perkembangan Pembangunan IKN Menandai Dinamika Ekonomi Periode 15-21 November 2026",
+            "narrative": "Periode 15-21 November 2026 diwarnai oleh berbagai capaian strategis nasional, termasuk penandatanganan kesepakatan investasi internasional dengan Tiongkok dan Uni Eropa, serta penegakan regulasi pasar oleh OJK. Di tingkat regional Kalimantan, pembangunan Ibu Kota Nusantara (IKN) terus menunjukkan kemajuan melalui peninjauan infrastruktur dan penerbitan SOP revisi anggaran, sementara daerah seperti Balikpapan dan Kalimantan Selatan aktif memperkuat integrasi pembayaran pajak dan penindakan penyelundupan.",
+            "what": "Fokus pada akselerasi investasi strategis nasional dan internasional, penguatan regulasi sektor keuangan dan pasar saham, serta kelanjutan pembangunan dan tata kelola regional IKN.",
+            "who": "Pemerintah RI, Kementerian Investasi/BKPM, OJK, Otorita IKN, Kementerian ESDM, dan BPS.",
+            "when": "15-21 November 2026",
+            "where": "Nasional dan Kalimantan (IKN, Balikpapan, Kalimantan Selatan)",
+            "why": "Penting untuk menjaga ketahanan ekonomi nasional melalui perluasan akses pasar, perlindungan investasi, hilirisasi industri, serta memastikan kelancaran pembangunan infrastruktur dan tata ruang di wilayah IKN dan sekitarnya.",
+            "how": "Melalui penandatanganan kesepakatan bisnis dan dagang (IEU-CEPA, Tiongkok), penerbitan regulasi pengawasan asuransi dan pasar modal oleh OJK, pembukaan desk investasi regional, serta penertiban kepabeanan dan integrasi pembayaran pajak daerah di Kalimantan.",
+            "topics": [
+              {
+                "name": "Investasi dan Kerja Sama Internasional",
+                "count_articles": 10,
+                "count_posts": 0,
+                "summary": "Perluasan kerja sama ekonomi global melalui penandatanganan IEU-CEPA dan IEU-IPA dengan Uni Eropa serta puluhan kesepakatan bisnis dengan Tiongkok senilai ratusan triliun rupiah untuk mendukung hilirisasi.",
+                "examples": [
+                  "21 November 2026 Indonesia–Uni Eropa Tandatangani IEU-CEPA dan IEU-IPA, Perkuat Perlindungan Investasi dan Perluas Akses Pasar Unduh",
+                  "20 November 2026 35 Kesepakatan Bisnis Indonesia-Tiongkok Diteken di Shenzhen, Rencana Investasi Tembus Rp274 Triliun Unduh"
+                ]
+              },
+              {
+                "name": "Pembangunan dan Tata Ruang IKN",
+                "count_articles": 7,
+                "count_posts": 0,
+                "summary": "Perkembangan pembangunan infrastruktur, perkantoran, dan kawasan pendukung di IKN yang ditinjau langsung oleh Kepala Otorita IKN, disertai penetapan daerah mitra dan standar operasional prosedur revisi anggaran.",
+                "examples": [
+                  "Pembangunan Gedung Perkantoran, Infrastruktur, dan Kawasan Pendukung IKN Terus Berjalan, Kepala Otorita IKN Tinjau Langsung",
+                  "Peraturan Kepala Otorita Ibu Kota Nusantara Nomor 2 Tahun 2026 tentang Penetapan Daerah Mitra Ibu Kota Nusantara"
+                ]
+              },
+              {
+                "name": "Regulasi dan Pengawasan Sektor Keuangan",
+                "count_articles": 2,
+                "count_posts": 0,
+                "summary": "OJK memperkuat ketahanan industri asuransi melalui penerbitan POJK 18 Tahun 2026 serta menjatuhkan sanksi terhadap 10 kasus pelanggaran perdagangan saham dan ketentuan emiten.",
+                "examples": [
+                  "Perkuat Ketahanan Industri Asuransi, OJK Terbitkan POJK 18 Tahun 2026",
+                  "OJK Tetapkan Sanksi 10 Kasus Pelanggaran Perdagangan Saham dan Ketentuan Emiten"
+                ]
+              },
+              {
+                "name": "Fiskal, Perdagangan, dan Pengamanan Wilayah Regional",
+                "count_articles": 2,
+                "count_posts": 0,
+                "summary": "Integrasi pembayaran pajak konser dengan tiket melalui BANANTARA di Balikpapan serta pengungkapan penyelundupan emas ilegal ke Malaysia lewat Bandara Syamsudin Noor di Kalimantan Selatan.",
+                "examples": [
+                  "Balikpapan Siapkan Integrasi Pembayaran Tiket Konser dengan Pajak lewat BANANTARA",
+                  "Bea Cukai ungkap penyelundupan 21,8 kg emas ke Malaysia lewat Bandara Syamsudin Noor"
+                ]
+              },
+              {
+                "name": "Ketenagakerjaan dan Kesejahteraan",
+                "count_articles": 2,
+                "count_posts": 0,
+                "summary": "Informasi dan tata cara pencairan Bantuan Subsidi Upah (BSU) senilai Rp900 ribu melalui rekening bank bagi para pekerja.",
+                "examples": [
+                  "Cara mencairkan BSU Rp900 ribu lewat rekening bank",
+                  "Cek BSU 2026 pakai NIK KTP, apakah status penerima sudah dibuka?"
+                ]
+              }
+            ],
+            "watchlist": [
+              "Realisasi komitmen investasi dari kesepakatan Indonesia-Tiongkok dan IEU-CEPA",
+              "Perkembangan pembangunan infrastruktur fisik dan operasional di kawasan IKN",
+              "Efektivitas implementasi POJK 18 Tahun 2026 terhadap industri asuransi"
+            ],
+            "sentiment": "positif",
+            "confidence": "tinggi",
+            "generated_by": "gemini",
+            "model": "gemini-flash-lite-latest",
+            "article_count": 34,
+            "social_count": 0
+          },
+          "generated_at": "2026-12-05T14:41:30.211082+00:00",
+          "social_count": 0,
+          "label": "November 2026 - Minggu 3",
+          "period_key": "2026-11:3",
+          "article_count": 34,
+          "fingerprint": "685d2ae011dcf8426936103d0ee597ed05ab0590",
+          "end": "2026-11-21T23:59:59+07:00",
+          "available": true,
+          "start": "2026-11-15T00:00:00+07:00"
+        },
+        "4": {
+          "summary": {
+            "headline": "Pertumbuhan Ekonomi Nasional dan Regional Tetap Kuat di Tengah Dinamika Fiskal dan Kebijakan Upah Minimum 2027",
+            "narrative": "Perekonomian Indonesia dilaporkan tumbuh kuat di level 5,47 persen dengan fundamental yang tetap terjaga. Di tingkat regional, Kalimantan mencatatkan berbagai dinamika ekonomi termasuk pertumbuhan triwulanan yang solid di Kalimantan Utara, penetapan kenaikan Upah Minimum Provinsi (UMP) 2027 di berbagai wilayah Kalimantan, serta polemik fiskal terkait bagi hasil pajak daerah.",
+            "what": "Pertumbuhan ekonomi nasional dan regional Kalimantan, penetapan UMP 2027, serta polemik keuangan dan bagi hasil pajak daerah.",
+            "who": "Pemerintah Pusat, Presiden Prabowo Subianto, Kementerian ESDM, BPS, OJK, Pemprov Kaltim, Pemprov Kalsel, Pemprov Kalbar.",
+            "when": "22-28 November 2026",
+            "where": "Indonesia dan Kalimantan (Kalimantan Timur, Kalimantan Selatan, Kalimantan Barat, Kalimantan Utara)",
+            "why": "Penting untuk memantau stabilitas ekonomi makro, kesejahteraan tenaga kerja melalui penyesuaian UMP 2027, serta transparansi tata kelola fiskal daerah agar pertumbuhan ekonomi berdampak merata.",
+            "how": "Pemerintah dan otoritas terkait terus memperkuat koordinasi fiskal, transparansi sektor keuangan, serta pengawasan kebijakan upah minimum dan sektor pertambangan.",
+            "topics": [
+              {
+                "name": "Ekonomi Makro & Pertumbuhan Wilayah",
+                "count_articles": 3,
+                "count_posts": 2,
+                "summary": "Pertumbuhan ekonomi nasional dilaporkan tetap kuat di angka 5,47 persen, sementara Kalimantan Utara mencatatkan pertumbuhan ekonomi sebesar 6,34 persen pada Triwulan III 2026 yang didorong oleh industri pengolahan dan energi.",
+                "examples": [
+                  "Prabowo: Ekonomi RI tumbuh 5,47 persen, fundamental tetap kuat",
+                  "Didorong Industri Pengolahan dan Energi, Ekonomi Kalimantan Utara Tumbuh 6,34% pada Triwulan III 2026"
+                ]
+              },
+              {
+                "name": "Fiskal & Keuangan Daerah",
+                "count_articles": 4,
+                "count_posts": 0,
+                "summary": "Terjadi polemik keuangan dan bagi hasil pajak di Kalimantan Timur, di mana Pemprov Kaltim diajak uji terbuka dan kebijakan opsen serta bagi hasil diadukan ke Kemendagri.",
+                "examples": [
+                  "Polemik Keuangan Daerah, Pemprov Kaltim Diajak Uji Terbuka Bagi Hasil Pajak",
+                  "Andi Harun Adukan Kebijakan Opsen dan Bagi Hasil Pajak Kaltim ke Kemendagri, Minta Dikoreksi"
+                ]
+              },
+              {
+                "name": "Ketenagakerjaan & UMP 2027",
+                "count_articles": 4,
+                "count_posts": 0,
+                "summary": "Pemerintah daerah di Kalimantan menetapkan penyesuaian Upah Minimum Provinsi (UMP) tahun 2027, seperti Kalsel yang naik 8,87 persen dan Kaltim yang menetapkan upah sektor tambang tertinggi.",
+                "examples": [
+                  "Pemprov tetapkan UMP Kalsel 2027 naik 8,87 persen",
+                  "UMP Kaltim 2027 Disepakati, Upah Sektor Tambang Tertinggi Rp4,29 Juta"
+                ]
+              },
+              {
+                "name": "Pertambangan & Energi",
+                "count_articles": 6,
+                "count_posts": 2,
+                "summary": "Kementerian ESDM mencatat capaian kinerja terbaik dalam lima tahun serta merumuskan skema pengelolaan hasil tambang untuk negara, sementara isu pengawasan tambang ilegal juga mencuat.",
+                "examples": [
+                  "Raih IKK Kategori Unggul, Kementerian ESDM Catat Capaian Terbaik dalam Lima Tahun",
+                  "Hasil Tambang untuk Sekolah hingga Air Bersih, Pemerintah Rumuskan Skema 70 Persen bagi Negara"
+                ]
+              },
+              {
+                "name": "Sektor Keuangan & Perbankan",
+                "count_articles": 3,
+                "count_posts": 2,
+                "summary": "OJK terus memperkuat transparansi pasar modal melalui portal terintegrasi, menjaga stabilitas sektor jasa keuangan, serta penerbitan aturan baru terkait pelaporan keuangan lembaga penjamin dan asuransi.",
+                "examples": [
+                  "Perkuat Transparansi dan Kepercayaan Investor, OJK dan SRO Luncurkan Portal Informasi Pasar Modal Terintegrasi",
+                  "Kabar OJK 26 November 2026"
+                ]
+              }
+            ],
+            "watchlist": [
+              "Perkembangan lanjutan polemik bagi hasil pajak dan keuangan daerah di Kalimantan Timur",
+              "Implementasi dan dampak kenaikan UMP 2027 terhadap sektor industri dan ketenagakerjaan di berbagai daerah",
+              "Stabilitas nilai tukar Rupiah terhadap dolar AS"
+            ],
+            "sentiment": "positif",
+            "confidence": "tinggi",
+            "generated_by": "gemini",
+            "model": "gemini-flash-lite-latest",
+            "article_count": 43,
+            "social_count": 216
+          },
+          "generated_at": "2026-12-05T14:41:35.414704+00:00",
+          "social_count": 216,
+          "label": "November 2026 - Minggu 4",
+          "period_key": "2026-11:4",
+          "article_count": 43,
+          "fingerprint": "7d5e750466de7f3cce89dde64ef0ed73cae61846",
+          "end": "2026-11-28T23:59:59+07:00",
+          "available": true,
+          "start": "2026-11-22T00:00:00+07:00"
+        },
+        "5": {
+          "start": "2026-11-29T00:00:00+07:00",
+          "end": "2026-11-30T23:59:59+07:00",
+          "generated_at": "2026-12-04T14:43:25.499943+00:00",
+          "social_count": 355,
+          "period_key": "2026-11:5",
+          "summary": {
+            "headline": "Pertumbuhan Ekonomi Kalimantan dan Nasional Ditopang Ketahanan Sektor Keuangan serta Proyeksi Positif 2027",
+            "narrative": "Perekonomian nasional dan regional Kalimantan pada akhir November 2026 menunjukkan ketahanan yang kuat di tengah dinamika global, ditopang oleh kinerja UMKM, proyeksi pertumbuhan ekonomi daerah, serta penguatan sektor jasa keuangan syariah. Di sisi lain, perhatian tertuju pada tantangan pelemahan pasar domestik dan daya beli yang tecermin dari Indeks Kepercayaan Industri (IKI).",
+            "what": "Perkembangan ekonomi makro, fiskal, ketenagakerjaan, dan sektor keuangan di tingkat nasional serta regional Kalimantan.",
+            "who": "BI Kaltim, Otorita IKN, OJK, Kemenperin, Pemerintah Pusat, dan Pemerintah Daerah",
+            "when": "29-30 November 2026",
+            "where": "Kalimantan dan Nasional",
+            "why": "Penting untuk memantau ketahanan ekonomi regional IKN dan Kalimantan serta merespons tantangan daya beli serta inflasi domestik.",
+            "how": "Pemerintah dan otoritas terkait mendorong pelatihan tenaga kerja lokal, perluasan akses pembiayaan UMKM, serta penguatan ekosistem ekonomi hijau dan syariah.",
+            "topics": [
+              {
+                "name": "Ekonomi Regional Kalimantan & IKN",
+                "count_articles": 7,
+                "count_posts": 0,
+                "summary": "Perkembangan ekonomi Kalimantan termasuk proyeksi BI Kaltim 2027, UMK Kaltim yang naik, serta penyerapan tenaga kerja lokal di IKN.",
+                "examples": [
+                  "BI Kaltim Proyeksikan Ekonomi 2027 Tumbuh hingga 4,4%",
+                  "UMK Kaltim 2027 Naik di Seluruh Daerah, Balikpapan Lompat Hampir 12%",
+                  "Otorita IKN Mendorong Penyedia Jasa Prioritaskan Warga Sekitar, 583 Pekerja dan Masyarakat Dilatih dan Disertifikasi"
+                ]
+              },
+              {
+                "name": "Ekonomi Makro & Daya Beli",
+                "count_articles": 2,
+                "count_posts": 3,
+                "summary": "Sorotan terhadap Indeks Kepercayaan Industri (IKI) November 2026 yang turun serta apresiasi terhadap fundamental ekonomi nasional yang tetap tumbuh.",
+                "examples": [
+                  "IKI November 2026 Surut, Daya Beli Jadi Sorotan: IKI November 2026 turun ke 52,80 dari 53,77",
+                  "Presiden Republik Indonesia Prabowo Subianto bersyukur perekonomian Indonesia tetap mampu tumbuh di tengah dinamika global"
+                ]
+              },
+              {
+                "name": "Sektor Keuangan & Ekonomi Syariah",
+                "count_articles": 1,
+                "count_posts": 6,
+                "summary": "Penerbitan roadmap PVML Syariah 2026-2031 oleh OJK serta pertumbuhan aset industri keuangan syariah nasional.",
+                "examples": [
+                  "Roadmap Pengembangan dan Penguatan PVML Syariah 2026-2031",
+                  "Total aset industri keuangan syariah nasional mencapai Rp3.131,02 triliun atau tumbuh 8,56%"
+                ]
+              },
+              {
+                "name": "UMKM & Ketenagakerjaan",
+                "count_articles": 1,
+                "count_posts": 2,
+                "summary": "Peran vital UMKM dalam menyerap tenaga kerja nasional serta kontribusinya terhadap PDB Indonesia.",
+                "examples": [
+                  "Peran UMKM sebagai motor penggerak ekonomi domestik tak terbantahkan, menyerap lebih dari 97% tenaga kerja"
+                ]
+              },
+              {
+                "name": "Fiskal & Kebijakan Publik",
+                "count_articles": 2,
+                "count_posts": 2,
+                "summary": "Pembahasan polemik opsen pajak di Kaltim dan pengawasan subsidi energi tepat sasaran pada SPBU.",
+                "examples": [
+                  "DPRD Kaltim Dorong Uji Data BPK dan BPKP soal Polemik Opsen Pajak Samarinda",
+                  "Kawal 1.400 SPBU di 31 Provinsi, Wamen Yuliot Ingatkan Pengawal Energi Jaga Subsidi Tepat Sasaran"
+                ]
+              }
+            ],
+            "watchlist": [
+              "Perkembangan daya beli masyarakat dan tindak lanjut IKI",
+              "Implementasi kenaikan UMK 2027 di wilayah Kalimantan",
+              "Progres studi kelayakan Kereta Trans-Kalimantan inisiatif swasta"
+            ],
+            "sentiment": "netral",
+            "confidence": "tinggi",
+            "generated_by": "gemini",
+            "model": "gemini-flash-lite-latest",
+            "article_count": 15,
+            "social_count": 355
+          },
+          "article_count": 15,
+          "available": true,
+          "label": "November 2026 - Minggu 5",
+          "fingerprint": "824de7cd797b9f240d96e60e15ac84718ae7f573"
+        }
+      },
+      "all": {
+        "summary": {
+          "headline": "Pertumbuhan Ekonomi Nasional dan Regional Kalimantan Tetap Kuat di Tengah Dinamika Global dan Isu Fiskal Daerah",
+          "narrative": "Perekonomian nasional dan regional Kalimantan pada November 2026 menunjukkan ketahanan yang baik dengan pertumbuhan ekonomi yang ditopang oleh fundamental kuat, UMKM, serta sektor strategis seperti industri pengolahan dan energi. Meskipun demikian, dinamika muncul terkait penyesuaian UMP/UMK 2027 di berbagai daerah Kalimantan, polemik fiskal dan opsen pajak, serta tantangan daya beli yang disoroti melalui Indeks Kepercayaan Industri (IKI).",
+          "what": "Perkembangan ekonomi makro nasional dan regional Kalimantan, penetapan UMP/UMK 2027, serta dinamika fiskal daerah dan IKI.",
+          "who": "Pemerintah Pusat, Otorita IKN, BI Kaltim, OJK, BPS, dan Pemerintah Daerah di Kalimantan",
+          "when": "01 - 30 November 2026",
+          "where": "Nasional dan Kalimantan (Kaltim, Kalsel, Kalbar, Kaltara)",
+          "why": "Penting untuk memantau stabilitas ekonomi regional, kesejahteraan tenaga kerja melalui penyesuaian upah, serta penyelesaian polemik fiskal daerah agar pertumbuhan ekonomi 2027 tetap terjaga.",
+          "how": "Pemerintah dan otoritas terkait memperkuat koordinasi, pelatihan tenaga kerja lokal di IKN, penyusunan peta jalan sektor keuangan syariah, serta dialog terbuka untuk mengatasi polemik bagi hasil pajak.",
+          "topics": [
+            {
+              "name": "Ketenagakerjaan dan UMP/UMK 2027",
+              "count_articles": 4,
+              "count_posts": 1,
+              "summary": "Penetapan Upah Minimum Provinsi (UMP) dan Upah Minimum Kabupaten/Kota (UMK) tahun 2027 di berbagai wilayah Kalimantan mengalami kenaikan, seperti UMP Kalsel naik 8,87% dan UMK Balikpapan melonjak hampir 12%, diiringi dorongan sertifikasi pekerja lokal di IKN.",
+              "examples": [
+                "UMK Kaltim 2027 Naik di Seluruh Daerah, Balikpapan Lompat Hampir 12%",
+                "Pemprov tetapkan UMP Kalsel 2027 naik 8,87 persen"
+              ]
+            },
+            {
+              "name": "Fiskal dan Keuangan Daerah",
+              "count_articles": 4,
+              "count_posts": 0,
+              "summary": "Terdapat polemik terkait kebijakan opsen pajak dan bagi hasil pajak di Kalimantan Timur yang dibawa ke Kemendagri untuk uji terbuka guna mencegah potensi korupsi dan memastikan transparansi keuangan daerah.",
+              "examples": [
+                "DPRD Kaltim Dorong Uji Data BPK dan BPKP soal Polemik Opsen Pajak Samarinda",
+                "Andi Harun Adukan Kebijakan Opsen dan Bagi Hasil Pajak Kaltim ke Kemendagri"
+              ]
+            },
+            {
+              "name": "Ekonomi Makro dan Proyeksi",
+              "count_articles": 4,
+              "count_posts": 3,
+              "summary": "Pertumbuhan ekonomi nasional dinilai tetap kuat oleh Presiden Prabowo, sementara BI Kaltim memproyeksikan ekonomi 2027 tumbuh hingga 4,4%, dan ekonomi Kaltara tumbuh 6,34% pada triwulan III 2026 ditopang industri pengolahan dan energi.",
+              "examples": [
+                "BI Kaltim Proyeksikan Ekonomi 2027 Tumbuh hingga 4,4%",
+                "Prabowo: Ekonomi RI tumbuh 5,47 persen, fundamental tetap kuat"
+              ]
+            },
+            {
+              "name": "IKN dan Pembangunan Wilayah",
+              "count_articles": 3,
+              "count_posts": 0,
+              "summary": "Otorita IKN terus mematangkan pembangunan melalui konsultasi publik RDTR Kawasan Penyangga Perkotaan serta mendorong penyedia jasa untuk memprioritaskan dan melatih warga sekitar IKN.",
+              "examples": [
+                "Otorita IKN Gelar Konsultasi Publik Ke-2 RDTR Kawasan Penyangga Perkotaan",
+                "Otorita IKN Mendorong Penyedia Jasa Prioritaskan Warga Sekitar"
+              ]
+            },
+            {
+              "name": "Sektor Keuangan dan UMKM",
+              "count_articles": 2,
+              "count_posts": 5,
+              "summary": "OJK memperkuat ekosistem keuangan syariah dan menerbitkan roadmap PVML Syariah 2026-2031, sementara Bank Indonesia mencatat peran krusial UMKM dalam menyerap tenaga kerja domestik.",
+              "examples": [
+                "OJK Dorong Sektor Jasa Keuangan Perkuat Ekosistem Nilai Ekonomi Karbon",
+                "Roadmap Pengembangan dan Penguatan PVML Syariah 2026-2031"
+              ]
+            }
+          ],
+          "watchlist": [
+            "Perkembangan lanjutan penyelesaian polemik opsen dan bagi hasil pajak di Kalimantan Timur",
+            "Implementasi dan dampak kenaikan UMP/UMK 2027 terhadap sektor ketenagakerjaan dan dunia usaha",
+            "Realisasi proyeksi pertumbuhan ekonomi regional Kalimantan untuk tahun 2027"
+          ],
+          "sentiment": "positif",
+          "confidence": "tinggi",
+          "generated_by": "gemini",
+          "model": "gemini-flash-lite-latest",
+          "article_count": 142,
+          "social_count": 864
+        },
+        "generated_at": "2026-12-05T14:41:16.490996+00:00",
+        "social_count": 864,
+        "label": "November 2026",
+        "period_key": "2026-11:all",
+        "article_count": 142,
+        "fingerprint": "c6044731602e3f8c24e8d70a4edacc38b7e6a957",
+        "end": "2026-11-30T23:59:59+07:00",
+        "available": true,
+        "start": "2026-11-01T00:00:00+07:00"
+      }
+    },
+    "2026-10": {
+      "type": "month",
+      "label": "Oktober 2026",
+      "weeks": {
+        "1": {
+          "end": "2026-10-07T23:59:59+07:00",
+          "social_count": 0,
+          "start": "2026-10-01T00:00:00+07:00",
+          "fingerprint": "c3e7f5202634d965b4b7227d945d138037ed6057",
+          "article_count": 0,
+          "summary": {
+            "headline": "Belum ada data pada periode ini.",
+            "topics": []
+          },
+          "label": "Oktober 2026 - Minggu 1",
+          "period_key": "2026-10:1",
+          "available": false
+        },
+        "2": {
+          "end": "2026-10-14T23:59:59+07:00",
+          "social_count": 0,
+          "start": "2026-10-08T00:00:00+07:00",
+          "fingerprint": "c3e7f5202634d965b4b7227d945d138037ed6057",
+          "article_count": 0,
+          "summary": {
+            "headline": "Belum ada data pada periode ini.",
+            "topics": []
+          },
+          "label": "Oktober 2026 - Minggu 2",
+          "period_key": "2026-10:2",
+          "available": false
+        },
+        "3": {
+          "period_key": "2026-10:3",
+          "summary": {
+            "headline": "Belum ada data pada periode ini.",
+            "topics": []
+          },
+          "fingerprint": "c3e7f5202634d965b4b7227d945d138037ed6057",
+          "label": "Oktober 2026 - Minggu 3",
+          "social_count": 0,
+          "available": false,
+          "start": "2026-10-15T00:00:00+07:00",
+          "end": "2026-10-21T23:59:59+07:00",
+          "article_count": 0
+        },
+        "4": {
+          "article_count": 2,
+          "label": "Oktober 2026 - Minggu 4",
+          "fingerprint": "cb745dba3460b786ba4f58b6e5c6c2310368dcc4",
+          "generated_at": "2026-11-29T14:42:54.824630+00:00",
+          "start": "2026-10-22T00:00:00+07:00",
+          "summary": {
+            "headline": "Sinergi Bappenas dengan Uni Eropa dan Edukasi Efisiensi Energi Domestik Warnai Perkembangan Ekonomi Nasional",
+            "narrative": "Periode 22-28 Oktober 2026 diwarnai oleh penguatan kerja sama strategis antara Bappenas dan Uni Eropa untuk mendukung prioritas pembangunan nasional. Selain itu, isu ekonomi makro domestik menyoroti pentingnya efisiensi bahan bakar kendaraan bermotor bagi masyarakat. Berdasarkan data yang tersedia, dinamika ini menunjukkan kombinasi antara kebijakan makroekonomi internasional dan edukasi pengelolaan konsumsi rumah tangga.",
+            "what": "Penguatan sinergi pembangunan nasional bersama Uni Eropa serta edukasi terkait efisiensi konsumsi bahan bakar kendaraan.",
+            "who": "Bappenas dan Uni Eropa",
+            "when": "24-26 Oktober 2026",
+            "where": "Nasional",
+            "why": "Penting untuk memastikan keberlanjutan prioritas pembangunan nasional melalui kerja sama internasional dan menjaga daya beli masyarakat melalui efisiensi energi.",
+            "how": "Melalui kerja sama bilateral dan publikasi informasi edukatif mengenai faktor penyebab konsumsi bensin yang boros.",
+            "topics": [
+              {
+                "name": "Kerja Sama Internasional dan Pembangunan",
+                "count_articles": 1,
+                "count_posts": 0,
+                "summary": "Bappenas dan Uni Eropa memperkuat sinergi pembangunan untuk mendukung prioritas nasional.",
+                "examples": [
+                  "Bappenas dan Uni Eropa Perkuat Sinergi Pembangunan, Dukung Prioritas Nasional"
+                ]
+              },
+              {
+                "name": "Ekonomi Makro dan Konsumsi Rumah Tangga",
+                "count_articles": 1,
+                "count_posts": 0,
+                "summary": "Edukasi mengenai faktor-faktor penyebab borosnya bahan bakar kendaraan bermotor.",
+                "examples": [
+                  "Motor tiba-tiba boros bensin? Ini 9 penyebabnya"
+                ]
+              },
+              {
+                "name": "Kebijakan Fiskal dan Perencanaan Nasional",
+                "count_articles": 0,
+                "count_posts": 0,
+                "summary": "Pemantauan lanjutan terhadap arah kebijakan perencanaan pembangunan nasional.",
+                "examples": []
+              },
+              {
+                "name": "Efisiensi Energi Domestik",
+                "count_articles": 0,
+                "count_posts": 0,
+                "summary": "Analisis dampak efisiensi energi terhadap pengeluaran konsumsi masyarakat.",
+                "examples": []
+              }
+            ],
+            "watchlist": [
+              "Perkembangan tindak lanjut kerja sama Bappenas dan Uni Eropa",
+              "Dampak fluktuasi harga energi terhadap pola konsumsi rumah tangga"
+            ],
+            "sentiment": "netral",
+            "confidence": "tinggi",
+            "generated_by": "gemini",
+            "model": "gemini-flash-lite-latest",
+            "article_count": 2,
+            "social_count": 0
+          },
+          "social_count": 0,
+          "available": true,
+          "period_key": "2026-10:4",
+          "end": "2026-10-28T23:59:59+07:00"
+        },
+        "5": {
+          "article_count": 2,
+          "label": "Oktober 2026 - Minggu 5",
+          "fingerprint": "72558141d9dd9db7269e521ef8073c1c472079b4",
+          "generated_at": "2026-11-29T14:42:56.934817+00:00",
+          "start": "2026-10-29T00:00:00+07:00",
+          "summary": {
+            "headline": "Bappenas Menguatkan Tata Kelola Pembangunan Daerah dan Ekonomi Biru Nasional",
+            "narrative": "Bappenas aktif memperkuat kapasitas daerah melalui pelatihan manajemen risiko bagi peraih PPD 2025 bekerja sama dengan MPWK UGM serta mendorong pengembangan ekonomi biru untuk mencapai SDG 14. Langkah strategis ini melibatkan kolaborasi lintas sektor guna memastikan keselarasan sasaran pembangunan nasional. Upaya tersebut mencakup peningkatan tata kelola dan keberlanjutan sektor kelautan Indonesia.",
+            "what": "Penguatan manajemen risiko pembangunan daerah dan pengembangan ekonomi biru untuk pencapaian SDG 14.",
+            "who": "Bappenas dan MPWK UGM",
+            "when": "30 Oktober 2026",
+            "where": "Nasional",
+            "why": "Penting untuk memastikan keselarasan sasaran nasional, tata kelola pembangunan daerah yang baik, dan keberlanjutan ekosistem laut.",
+            "how": "Melalui pelatihan manajemen risiko tata kelola pembangunan daerah dan kolaborasi lintas sektor dalam pengembangan ekonomi biru.",
+            "topics": [
+              {
+                "name": "Manajemen Risiko dan Tata Kelola Pembangunan Daerah",
+                "count_articles": 1,
+                "count_posts": 0,
+                "summary": "Bappenas menggandeng MPWK UGM menggelar pelatihan manajemen risiko dan tata kelola pembangunan daerah bagi peraih PPD 2025.",
+                "examples": [
+                  "Kawal Keselarasan Sasaran Nasional: Bappenas Gandeng MPWK UGM Gelar Pelatihan Manajemen Risiko dan Tata Kelola Pembangunan Daerah bagi Peraih PPD 2025"
+                ]
+              },
+              {
+                "name": "Ekonomi Biru dan Keberlanjutan SDG 14",
+                "count_articles": 1,
+                "count_posts": 0,
+                "summary": "Bappenas mendorong pengembangan ekonomi biru untuk mewujudkan SDG 14 melalui kolaborasi lintas sektor.",
+                "examples": [
+                  "Bappenas: Pengembangan Ekonomi Biru Wujudkan SDG 14. Life Below Water melalui Kolaborasi Lintas Sektor"
+                ]
+              },
+              {
+                "name": "Perencanaan Pembangunan Nasional",
+                "count_articles": 2,
+                "count_posts": 0,
+                "summary": "Fokus Bappenas dalam mengawal keselarasan sasaran nasional dan tata kelola pembangunan.",
+                "examples": [
+                  "Kawal Keselarasan Sasaran Nasional",
+                  "Pengembangan Ekonomi Biru Wujudkan SDG 14"
+                ]
+              },
+              {
+                "name": "Kolaborasi Lintas Sektor dan Akademisi",
+                "count_articles": 2,
+                "count_posts": 0,
+                "summary": "Sinergi antara lembaga pemerintah Bappenas dengan institusi pendidikan seperti MPWK UGM serta sektor lainnya.",
+                "examples": [
+                  "Bappenas Gandeng MPWK UGM",
+                  "Kolaborasi Lintas Sektor"
+                ]
+              }
+            ],
+            "watchlist": [
+              "Implementasi hasil pelatihan manajemen risiko oleh peraih PPD 2025 di daerah",
+              "Perkembangan program dan inisiatif konkret ekonomi biru lintas sektor"
+            ],
+            "sentiment": "positif",
+            "confidence": "tinggi",
+            "generated_by": "gemini",
+            "model": "gemini-flash-lite-latest",
+            "article_count": 2,
+            "social_count": 0
+          },
+          "social_count": 0,
+          "available": true,
+          "period_key": "2026-10:5",
+          "end": "2026-10-31T23:59:59+07:00"
+        }
+      },
+      "all": {
+        "period_key": "2026-10:all",
+        "summary": {
+          "headline": "Penguatan Tata Kelola Pembangunan dan Ekonomi Biru Menjadi Fokus Utama Bappenas pada Oktober 2026",
+          "narrative": "Sepanjang Oktober 2026, Bappenas aktif memperkuat sinergi pembangunan nasional melalui pelatihan manajemen risiko, pengembangan ekonomi biru untuk SDG 14, serta kerja sama strategis dengan Uni Eropa. Di sisi lain, isu ekonomi makro dan tips efisiensi bahan bakar kendaraan juga menjadi sorotan publik nasional.",
+          "what": "Fokus pada tata kelola pembangunan nasional, ekonomi biru, kerja sama internasional, dan tips konsumsi bahan bakar.",
+          "who": "Bappenas, MPWK UGM, Uni Eropa, ANTARA Ekonomi",
+          "when": "01 October 2026 00:00 - 31 October 2026 23:59 WIB",
+          "where": "Nasional",
+          "why": "Penting untuk memastikan keselarasan sasaran pembangunan nasional, pencapaian SDG 14, dan efisiensi ekonomi masyarakat.",
+          "how": "Melalui pelatihan manajemen risiko, kolaborasi lintas sektor, penguatan sinergi pembangunan, serta edukasi publik.",
+          "topics": [
+            {
+              "name": "Manajemen Risiko dan Tata Kelola Pembangunan",
+              "count_articles": 1,
+              "count_posts": 0,
+              "summary": "Bappenas menggandeng MPWK UGM menggelar pelatihan manajemen risiko dan tata kelola pembangunan daerah.",
+              "examples": [
+                "Kawal Keselarasan Sasaran Nasional: Bappenas Gandeng MPWK UGM Gelar Pelatihan Manajemen Risiko dan Tata Kelola Pembangunan Daerah bagi Peraih PPD 2025"
+              ]
+            },
+            {
+              "name": "Ekonomi Biru dan SDG 14",
+              "count_articles": 1,
+              "count_posts": 0,
+              "summary": "Pengembangan ekonomi biru untuk mewujudkan SDG 14 melalui kolaborasi lintas sektor.",
+              "examples": [
+                "Bappenas: Pengembangan Ekonomi Biru Wujudkan SDG 14. Life Below Water melalui Kolaborasi Lintas Sektor"
+              ]
+            },
+            {
+              "name": "Sinergi Pembangunan Internasional",
+              "count_articles": 1,
+              "count_posts": 0,
+              "summary": "Bappenas dan Uni Eropa memperkuat sinergi pembangunan untuk mendukung prioritas nasional.",
+              "examples": [
+                "Bappenas dan Uni Eropa Perkuat Sinergi Pembangunan, Dukung Prioritas Nasional"
+              ]
+            },
+            {
+              "name": "Ekonomi Makro dan Konsumsi Energi",
+              "count_articles": 1,
+              "count_posts": 0,
+              "summary": "Informasi mengenai penyebab kendaraan boros bensin dan solusinya.",
+              "examples": [
+                "Motor tiba-tiba boros bensin? Ini 9 penyebabnya"
+              ]
+            }
+          ],
+          "watchlist": [
+            "Implementasi hasil pelatihan manajemen risiko pembangunan daerah",
+            "Perkembangan program ekonomi biru lintas sektor",
+            "Tindak lanjut kerja sama pembangunan antara Bappenas dan Uni Eropa"
+          ],
+          "sentiment": "positif",
+          "confidence": "tinggi",
+          "generated_by": "gemini",
+          "model": "gemini-flash-lite-latest",
+          "article_count": 4,
+          "social_count": 0
+        },
+        "fingerprint": "fc88e89b395bbb35b7cf6ce8b335b5144d9b7a01",
+        "generated_at": "2026-11-30T14:45:43.809741+00:00",
+        "label": "Oktober 2026",
+        "social_count": 0,
+        "available": true,
+        "start": "2026-10-01T00:00:00+07:00",
+        "end": "2026-10-31T23:59:59+07:00",
+        "article_count": 4
+      }
+    },
+    "2026-12": {
+      "type": "month",
+      "label": "Desember 2026",
+      "weeks": {
+        "1": {
+          "summary": {
+            "headline": "Surplus Perdagangan dan Dinamika Ekonomi Regional Menjadi Sorotan Utama Pekan Ini",
+            "narrative": "Perekonomian nasional pada awal Desember 2026 diwarnai oleh data surplus neraca perdagangan yang berlanjut meski mengalami penyusutan, inflasi IHK yang tetap terjaga, serta berbagai upaya penguatan sektor UMKM dan fiskal di daerah. Di tingkat regional Kalimantan, fokus diarahkan pada peningkatan pertumbuhan penjualan listrik, pengembangan UMKM, serta persiapan infrastruktur dan distribusi pangan menjelang libur Natal dan Tahun Baru.",
+            "what": "Perkembangan indikator makroekonomi nasional seperti surplus perdagangan dan inflasi, serta penguatan ekonomi kerakyatan dan fiskal di daerah.",
+            "who": "Pemerintah Pusat, Bank Indonesia, Kementerian Perdagangan, Bappenas, serta Pemerintah Daerah di Kalimantan",
+            "when": "01 Desember 2026 - 07 Desember 2026",
+            "where": "Indonesia dan wilayah Kalimantan",
+            "why": "Penting untuk menjaga stabilitas moneter, mengendalikan inflasi, serta mendorong daya saing UMKM dan sektor riil di tengah tantangan global dan domestik.",
+            "how": "Melalui sinergi kebijakan fiskal dan moneter, penguatan hilirisasi komoditas, transformasi digital bagi pelaku usaha, serta penyediaan subsidi dan pasar murah.",
+            "topics": [
+              {
+                "name": "Perdagangan dan Komoditas",
+                "count_articles": 5,
+                "count_posts": 2,
+                "summary": "Surplus neraca perdagangan Indonesia berlanjut namun menyusut karena impor tumbuh lebih cepat, sementara harga referensi CPO Desember tercatat turun.",
+                "examples": [
+                  "Surplus Neraca Perdagangan Berlanjut",
+                  "Kemendag: Harga Referensi CPO Desember Turun 2,83 Persen",
+                  "Surplus perdagangan Indonesia menyusut tajam."
+                ]
+              },
+              {
+                "name": "UMKM dan Ekonomi Daerah",
+                "count_articles": 9,
+                "count_posts": 0,
+                "summary": "Penguatan UMKM dan koperasi di Kalimantan terus didorong melalui digitalisasi, penghargaan belanja publik, dan persiapan pasar murah menyambut Nataru.",
+                "examples": [
+                  "KDKMP jadi pengungkit ekonomi di Kalimantan Tengah",
+                  "Karya Kreatif Indonesia dan Karya Kreatif Benuanta 2026",
+                  "Sambut Nataru, Disperindag Malinau gelar pasar murah di tiga kecamatan"
+                ]
+              },
+              {
+                "name": "Moneter dan Fiskal",
+                "count_articles": 6,
+                "count_posts": 1,
+                "summary": "Inflasi IHK November 2026 tetap terjaga, sementara pemerintah mengevaluasi efektivitas insentif pajak dan belanja perpajakan serta persiapan penyaluran BSU.",
+                "examples": [
+                  "Inflasi IHK November 2026 Tetap Terjaga",
+                  "Belanja Perpajakan Tembus Rp520 Triliun, Wamenkeu Nurkholisoh Dorong Evaluasi Efektivitas Insentif Pajak",
+                  "Pencairan Bantuan Subsidi Upah (BSU) 2026 tak sepenuhnya rampung tahun ini."
+                ]
+              },
+              {
+                "name": "Infrastruktur dan Energi Regional",
+                "count_articles": 4,
+                "count_posts": 1,
+                "summary": "Pertumbuhan penjualan listrik PLN Kaltimra mencatat kenaikan signifikan, diiringi pembangunan fasilitas publik dan penataan logistik nasional.",
+                "examples": [
+                  "Penjualan listrik PLN UID Kaltimra tumbuh 22,66 persen",
+                  "DPRD Palangka Raya harapkan pembangunan Puskesmas Kayon rampung Desember",
+                  "Penerapan Zero Over Dimension Over Loading (ODOL) pada 2027 menjadi momentum pembenahan sistem logistik nasional."
+                ]
+              }
+            ],
+            "watchlist": [
+              "Perkembangan data transaksi berjalan dan nilai tukar rupiah akibat menyusutnya surplus perdagangan",
+              "Kesiapan pasokan dan pengendalian harga bahan pokok di daerah menjelang libur Natal dan Tahun Baru 2026/2027",
+              "Realisasi penyaluran Bantuan Subsidi Upah (BSU) yang bergeser ke tahun 2027"
+            ],
+            "sentiment": "netral",
+            "confidence": "tinggi",
+            "generated_by": "gemini",
+            "model": "gemini-flash-lite-latest",
+            "article_count": 290,
+            "social_count": 95
+          },
+          "generated_at": "2026-12-05T14:41:11.561268+00:00",
+          "social_count": 95,
+          "label": "Desember 2026 - Minggu 1",
+          "period_key": "2026-12:1",
+          "article_count": 290,
+          "fingerprint": "541ee2519c6cf598d97332896b61485eb016431e",
+          "end": "2026-12-07T23:59:59+07:00",
+          "available": true,
+          "start": "2026-12-01T00:00:00+07:00"
+        },
+        "2": {
+          "end": "2026-12-14T23:59:59+07:00",
+          "start": "2026-12-08T00:00:00+07:00",
+          "fingerprint": "c3e7f5202634d965b4b7227d945d138037ed6057",
+          "period_key": "2026-12:2",
+          "available": false,
+          "label": "Desember 2026 - Minggu 2",
+          "article_count": 0,
+          "social_count": 0,
+          "summary": {
+            "headline": "Belum ada data pada periode ini.",
+            "topics": []
+          }
+        },
+        "3": {
+          "end": "2026-12-21T23:59:59+07:00",
+          "start": "2026-12-15T00:00:00+07:00",
+          "fingerprint": "c3e7f5202634d965b4b7227d945d138037ed6057",
+          "period_key": "2026-12:3",
+          "available": false,
+          "label": "Desember 2026 - Minggu 3",
+          "article_count": 0,
+          "social_count": 0,
+          "summary": {
+            "headline": "Belum ada data pada periode ini.",
+            "topics": []
+          }
+        },
+        "4": {
+          "end": "2026-12-28T23:59:59+07:00",
+          "start": "2026-12-22T00:00:00+07:00",
+          "fingerprint": "c3e7f5202634d965b4b7227d945d138037ed6057",
+          "period_key": "2026-12:4",
+          "available": false,
+          "label": "Desember 2026 - Minggu 4",
+          "article_count": 0,
+          "social_count": 0,
+          "summary": {
+            "headline": "Belum ada data pada periode ini.",
+            "topics": []
+          }
+        },
+        "5": {
+          "end": "2026-12-31T23:59:59+07:00",
+          "start": "2026-12-29T00:00:00+07:00",
+          "fingerprint": "c3e7f5202634d965b4b7227d945d138037ed6057",
+          "period_key": "2026-12:5",
+          "available": false,
+          "label": "Desember 2026 - Minggu 5",
+          "article_count": 0,
+          "social_count": 0,
+          "summary": {
+            "headline": "Belum ada data pada periode ini.",
+            "topics": []
+          }
+        }
+      },
+      "all": {
+        "summary": {
+          "headline": "Neraca Perdagangan dan Sektor Pertanian Tunjukkan Ketahanan di Tengah Dinamika Nasional dan Regional",
+          "narrative": "Perekonomian nasional pada awal Desember 2026 diwarnai oleh surplus neraca perdagangan yang berlanjut meski mengalami penyusutan, serta inflasi IHK yang tetap terjaga. Sementara itu, di berbagai wilayah termasuk Kalimantan, penguatan ekonomi daerah didorong melalui sektor UMKM, perdagangan, dan penyiapan infrastruktur menyambut Natal dan Tahun Baru.",
+          "what": "Perkembangan indikator makroekonomi nasional seperti inflasi dan neraca perdagangan, serta penguatan ekonomi kerakyatan dan daerah menjelang akhir tahun.",
+          "who": "Pemerintah, Bank Indonesia, Kementerian Perdagangan, Kementerian Pertanian, dan Pemerintah Daerah",
+          "when": "Desember 2026",
+          "where": "Indonesia dan Kalimantan",
+          "why": "Penting untuk memantau stabilitas harga, ketahanan sektor riil, serta kesiapan daerah dalam menghadapi libur akhir tahun dan pertumbuhan UMKM.",
+          "how": "Koordinasi lintas lembaga dalam menjaga daya beli, penyaluran subsidi, stabilisasi harga melalui pasar murah, serta peningkatan daya saing UMKM.",
+          "topics": [
+            {
+              "name": "Perdagangan dan Harga Komoditas",
+              "count_articles": 3,
+              "count_posts": 2,
+              "summary": "Surplus neraca perdagangan Indonesia berlanjut namun menyusut karena impor tumbuh lebih cepat, sementara harga referensi CPO Desember turun 2,83 persen.",
+              "examples": [
+                "Surplus Neraca Perdagangan Berlanjut",
+                "Kemendag: Harga Referensi CPO Desember Turun 2,83 Persen"
+              ]
+            },
+            {
+              "name": "UMKM dan Ekonomi Daerah",
+              "count_articles": 6,
+              "count_posts": 0,
+              "summary": "Penguatan UMKM di Kalimantan melalui digitalisasi, penghargaan belanja publik, serta pasar murah untuk menyambut Natal dan Tahun Baru.",
+              "examples": [
+                "KDKMP jadi pengungkit ekonomi di Kalimantan Tengah",
+                "Sambut Nataru, Disperindag Malinau gelar pasar murah di tiga kecamatan"
+              ]
+            },
+            {
+              "name": "Moneter dan Fiskal",
+              "count_articles": 4,
+              "count_posts": 1,
+              "summary": "Inflasi IHK November 2026 tetap terjaga, sementara pemerintah mengevaluasi efektivitas insentif pajak dan belanja perpajakan.",
+              "examples": [
+                "Inflasi IHK November 2026 Tetap Terjaga",
+                "Belanja Perpajakan Tembus Rp520 Triliun, Wamenkeu Nurkholisoh Dorong Evaluasi Efektivitas Insentif Pajak"
+              ]
+            },
+            {
+              "name": "Pertanian dan Kesejahteraan Petani",
+              "count_articles": 4,
+              "count_posts": 0,
+              "summary": "Nilai Tukar Petani (NTP) menembus 132,84 mencerminkan peningkatan kesejahteraan, diiringi dorongan swasembada pangan nasional.",
+              "examples": [
+                "NTP Tembus 132,84, Wamentan Alim: Bukti Kinerja Pertanian Berdampak pada Kesejahteraan Petani",
+                "Pemkab siapkan RMU perkuat pertanian di Tamban Catur"
+              ]
+            }
+          ],
+          "watchlist": [
+            "Perkembangan surplus neraca perdagangan dan tren nilai tukar rupiah",
+            "Stabilitas harga pangan dan kesiapan pasokan menjelang libur Natal dan Tahun Baru 2026/2027",
+            "Implementasi kebijakan fiskal dan penyaluran subsidi di daerah"
+          ],
+          "sentiment": "netral",
+          "confidence": "tinggi",
+          "generated_by": "gemini",
+          "model": "gemini-flash-lite-latest",
+          "article_count": 290,
+          "social_count": 95
+        },
+        "generated_at": "2026-12-05T14:41:07.983286+00:00",
+        "social_count": 95,
+        "label": "Desember 2026",
+        "period_key": "2026-12:all",
+        "article_count": 290,
+        "fingerprint": "541ee2519c6cf598d97332896b61485eb016431e",
+        "end": "2026-12-31T23:59:59+07:00",
+        "available": true,
+        "start": "2026-12-01T00:00:00+07:00"
+      }
+    }
+  },
   "model": "gemini-flash-lite-latest"
 }
